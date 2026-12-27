@@ -8,12 +8,94 @@ A customizable new tab page for Helium and Brave. Arrange your shortcuts and wid
 
 ## Installation
 
-1. Download and extract the [extension ZIP](https://github.com/ysprinz/impulse-new-tab/releases/latest/download/impulse-new-tab.zip) into a permanent folder.
-2. In Helium, open `chrome://extensions`. In Brave, open `brave://extensions`.
-3. Enable **Developer mode** and click **Load unpacked**.
-4. Select the **impulse** folder containing `manifest.json`. Open a new tab.
+Use this guide on a computer. You only need a ZIP file and your browser. No terminal, GitHub account or coding tools required.
 
-To update, replace the files inside the same folder and click **Reload** on the extensions page. Keep the folder in place while the extension is installed. If another extension controls your new tab, disable it first.
+### 1. Download Impulse
+
+**[Download impulse-new-tab.zip](https://github.com/ysprinz/impulse-new-tab/releases/latest/download/impulse-new-tab.zip)**
+
+Open **Downloads** on your computer. Look for `impulse-new-tab.zip`. Skip GitHub’s green **Code** button, which downloads the entire project.
+
+### 2. Unzip it and keep the folder
+
+| Computer | What to do |
+| --- | --- |
+| Windows | Right-click the ZIP → **Extract All** → **Extract**. |
+| macOS | Double-click the ZIP in Finder. |
+| Linux | Right-click the ZIP → **Extract Here**, or open it in Archive Manager and click **Extract**. |
+| Chromebook | Open the ZIP in Files and copy the **impulse** folder into **My files** outside the ZIP. |
+
+Move the extracted **impulse** folder somewhere permanent, such as **Documents**. Open it once in your file manager to check that it looks like this.
+
+```text
+Documents/
+└── impulse/           ← Select this folder in step 4
+    ├── manifest.json
+    ├── index.html
+    └── assets/
+```
+
+Other files are normal. If you see another **impulse** folder inside, go one level deeper. Your browser reads these files every time it loads the extension, so keep them in place.
+
+### 3. Open the Extensions page
+
+In the browser where you want Impulse, press **Ctrl + L** (**⌘ + L** on Mac). Paste the address below into the bar at the very top and press **Enter**.
+
+| Desktop browser | Address to paste |
+| --- | --- |
+| Brave | `brave://extensions` |
+| Helium, Google Chrome, Chromium, Ungoogled Chromium | `chrome://extensions` |
+| Microsoft Edge | `edge://extensions` |
+| Vivaldi | `vivaldi://extensions` |
+| Opera and Opera GX | `opera://extensions` |
+| Other Chromium browsers | Try `chrome://extensions` or open the browser menu → **Extensions** → **Manage extensions**. |
+
+**Prefer clicking?** In Chrome or Edge, open the **⋮** or **…** menu in the top right, then **Extensions → Manage extensions**. In Edge you can also click the puzzle piece and choose **Manage extensions** as shown below.
+
+![Edge Extensions menu with Manage extensions](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading-images/extensions-popup-no-extensions.png)
+
+### 4. Turn on Developer mode and load the folder
+
+1. Turn on **Developer mode** on the Extensions page. This is a browser switch. You don't need to change your computer's developer settings.
+2. Click **Load unpacked**. It appears after you turn on the switch.
+3. Go to **Documents → impulse**. Select the folder that contains `manifest.json` and click **Select Folder**, **Open** or **Select**.
+
+> **The folder looks empty?** This window may show only folders and hide individual files. If you checked the files in step 2 and the path ends in **impulse**, click **Select Folder**. Don't select the ZIP, the assets folder or an individual file.
+
+**Chrome and similar browsers** — Look at the top right for Developer mode and the top left for Load unpacked.
+
+![Chrome Extensions page showing Developer mode and Load unpacked](https://developer.chrome.com/static/docs/extensions/get-started/tutorial/hello-world/image/extensions-page-e0d64d89a6acf.png)
+
+**Microsoft Edge** — Look in the left sidebar for Developer mode.
+
+![Edge Extensions page showing the Developer mode switch](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading-images/developermode-toggle.png)
+
+### 5. Open your first Impulse tab
+
+Find **Impulse New Tab** in the extensions list and check that it is switched on. Press **Ctrl + T** (**⌘ + T** on Mac). If the browser asks whether to keep the new tab change, choose **Keep it**. You should see the dashboard pictured above.
+
+**Vivaldi users** — Open **Settings → Tabs → New Tab Page** and check **Controlled by Extension**.
+
+### If something goes wrong
+
+| What you see | What to try |
+| --- | --- |
+| “Manifest file is missing or unreadable” | Extract the ZIP first. Select the folder directly containing `manifest.json`. If you downloaded the GitHub source, open the project folder and select **impulse** inside it. |
+| No **Load unpacked** button | Confirm Developer mode is on. Work or school policies may block local extensions. Ask your administrator if the switch is unavailable. |
+| The old new tab still opens | Check that Impulse is enabled. Turn off any other new tab extension, then open a fresh tab. Opening the browser or clicking Home can show a different page. |
+| It stopped working after moving the folder | Restore the folder to its original location and click **Reload** on the extension card. |
+
+These instructions cover desktop Chromium browsers that allow both local Manifest V3 extensions and new tab overrides. Opening the Extensions page alone doesn't guarantee compatibility. Some browsers, including Opera variants, may keep their own start page. Mobile browsers and managed devices may lack these controls.
+
+### Update or uninstall
+
+**Update** — Close your Impulse tabs. Extract the [latest ZIP](https://github.com/ysprinz/impulse-new-tab/releases/latest/download/impulse-new-tab.zip), copy the contents of the new **impulse** folder into your existing **impulse** folder and replace matching files. Return to Extensions and click the circular **Reload** arrow on the Impulse card. Open a new tab.
+
+![Chrome example showing the reload arrow on an extension card](https://developer.chrome.com/static/docs/extensions/get-started/tutorial/hello-world/image/reload-extension-241cc5378fffb.png)
+
+**Uninstall** — On the Extensions page, switch Impulse off to try your previous new tab again. Choose **Remove** only if you want to uninstall it. Removing the extension can erase local settings.
+
+Browser screenshots and further instructions from [Google Chrome for Developers](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) and [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading). Their examples show sample extensions. Look for **Impulse New Tab** on your computer.
 
 ## Make it yours
 
