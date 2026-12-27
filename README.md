@@ -112,6 +112,19 @@ Browser screenshots and further instructions from [Google Chrome for Developers]
 
 ## Make it yours
 
+### Arrange your dashboard (3.7.0 source build)
+
+1. Open **Customize → Widgets**. Choose **Now playing** or any other widget to add or hide it.
+2. Click **Edit widget positions**. Unlock your layout first if you applied a locked preset.
+3. Drag any widget across the dashboard. Grid lines appear during the drag. Other panels move down to make room.
+4. Select **Done** at the bottom right to save. **Cancel** or **Esc** discards edits. **Reset grid** immediately restores the column layout.
+
+Free placement works in windows at least 810 pixels wide. Narrower windows use columns without deleting saved positions. Now playing appears as a placeholder while editing even when nothing is playing.
+
+### Personalize the new tab
+
+- **Now playing** — In the Chromium extension, play audio or video in a website, then open a new tab and select **Connect browser player**. Allow site access once. Click the cover to return to the source. Spotify controls include previous, play/pause and next when the web player exposes them. Other media supports seeking and ten-second skips when available. Cover art depends on the site. Disconnect under **Customize → Preferences**. When the site does not expose a controllable player, use **Mute tab** or **Open tab**. These controls also work before you connect.
+
 - **Glass surfaces** — Open **Customize → Appearance**. Choose Liquid to show more wallpaper, Frosted to soften busy images, Hybrid for pointer highlights, or Classic for the original look. Each works in light and dark mode.
 - **Wallpapers** — Choose from 21 backgrounds or drop a JPG, PNG, WebP or AVIF file up to 40 MB onto the dashboard. Adjust blur, dimming and panel transparency independently.
 - **Shortcuts** — Start with 15 pinned sites including ChatGPT. Pick from 37 app icons or add your own URLs. Drag icons with the filter cleared to reorder up to 48 shortcuts.

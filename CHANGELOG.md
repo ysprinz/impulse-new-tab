@@ -1,5 +1,10 @@
 # Release notes
 
+## 3.7.0
+
+- Added the optional Now playing widget with cover art, Spotify web controls, standard media controls and a tab fallback.
+- Added a desktop grid editor with collision handling, saved positions, preset support and an idle player placeholder.
+
 ## 3.5.0
 
 - Read settings before the main scripts finish loading and hide the default layout during startup.

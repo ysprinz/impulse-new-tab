@@ -2,6 +2,7 @@
 
 const widgetDefs = {
   hero:['Greeting & search','home','.hero',0],
+  music:['Now playing','equalizer','#music',0],
   apps:['Shortcuts','apps','#shortcuts',0],
   weather:['Weather','cloud','.weather-widget',1],
   youtube:['YouTube search','search','#youtube-form',1],
@@ -110,6 +111,7 @@ function drawLayout() {
   renderLinks();
   renderLibrary();
   renderLayoutControls();
+  document.dispatchEvent(new Event('widgets-changed'));
   renderPresets();
 }
 function setLayout(layout) {
@@ -130,7 +132,7 @@ function draggable(node,kind,value,drop) {
   node.draggable=false;
   node.classList.add('movable');
   node.addEventListener('pointerdown',event=>{
-    if (state.locked || !event.isPrimary || event.button!==0 || event.target.closest('button')) return;
+    if ((kind==='panel' && (state.positions || document.body.classList.contains('editing-grid'))) || state.locked || !event.isPrimary || event.button!==0 || event.target.closest('button')) return;
     if (kind==='panel' && event.target.closest('a,input,select,textarea,label,form.search,.tile,[contenteditable]')) return;
     if (event.pointerType==='touch' && !event.target.closest('.panel-grip') && !event.target.closest('.material-symbol,.tile-icon')) return;
     const {pointerId,clientX:x,clientY:y}=event;
@@ -271,7 +273,7 @@ function askPreset(title,detail,action,fn,withName=false) {
 function renderPresets() {
   $('builtins').replaceChildren();
   for (const [name,layout] of Object.entries(templates)) {
-    const preset=button('',()=>setLayout(structuredClone(layout)));
+    const preset=button('',()=>{save('positions',null);setLayout(structuredClone(layout));});
     preset.disabled=state.locked;
     preset.className='template';
     preset.setAttribute('aria-pressed', JSON.stringify(layout)===JSON.stringify(state.layout));
@@ -289,6 +291,7 @@ function renderPresets() {
   for (const item of state.presets) {
     const row=element('div','saved-row');
     const restore=button(item.name,()=>askPreset('Apply preset?', 'Replace your current widgets and pinned sites with “'+item.name+'” and lock the layout. Tasks and events stay unchanged.', 'Apply & lock',()=>{
+      save('positions',item.positions || null);
       for (const key of [...layoutFields,'layout','links']) save(key,structuredClone(item[key]));
       save('locked',true);
       $('filter').value='';
@@ -327,6 +330,7 @@ function initStudio() {
   $('snapshot').onclick=()=>askPreset('Save layout','Save the widget arrangement, spacing, icon sizes and pinned sites. Applying this preset later will lock the layout.','Save preset',name=>{
     const item={name};
     for (const key of [...layoutFields,'layout','links']) item[key]=structuredClone(state[key]);
+    item.positions=structuredClone(state.positions);
     save('presets',[...state.presets,item]);
   },true);
   $('lock-layout').onclick=()=>{
@@ -527,7 +531,7 @@ function watchSavedChanges() {
     state[key]=value;
     if (key==='finish') setFinish(value,false);
     if (key==='deviceRevision') loadDevice().then(applyTheme);
-    if (['locked','layout','links','presets',...layoutFields].includes(key)) {
+    if (['positions','locked','layout','links','presets',...layoutFields].includes(key)) {
       if (state.locked) {
         $('editor').close();
         $('preset-dialog').close();

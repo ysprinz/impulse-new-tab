@@ -7,3 +7,7 @@ The extension has no analytics or developer backend. Choosing a city sends the l
 Submitted searches go to the selected provider or YouTube. Clicking a shortcut opens its destination. Those services receive standard browsing requests and apply their own privacy policies.
 
 The dashboard caches the last background color, wallpaper palette and forecast (including the requested coordinates and units) in localStorage. Forecasts are reused for ten minutes. Expired entries can remain until replaced or local data is cleared. The standalone version uses browser storage for settings.
+
+### Optional browser player
+
+Before connecting, Impulse checks whether any tab is audible to show basic mute and open-tab controls and the connection button. Connecting grants optional HTTP and HTTPS site access. While a new tab is visible, the player uses the scripting permission to inspect audio and video elements in audible tabs and the most recent player, including embedded frames. It reads track metadata, page title, playback state and timing, and controls playback on request. Track information stays in memory. Loading artwork can contact the HTTPS image host supplied by the media site. Disconnect in Customize → Preferences to revoke optional access.

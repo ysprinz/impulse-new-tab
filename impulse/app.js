@@ -15,6 +15,7 @@ const icons = {
 
 function icon(name) {
   const symbol = document.createElement('span');
+  if (name==='equalizer') { symbol.textContent='♫'; return symbol; }
   symbol.className = 'material-symbol';
   symbol.setAttribute('aria-hidden', 'true');
   symbol.textContent = icons[name] || name;
@@ -97,7 +98,7 @@ const defaults = {
   name: '', engine: 'Brave Search', format: '24', motion: true, wall: true,
   finish:'hybrid', deviceRevision: 0, palette: 'Tide', links: null, launcherVersion: 0, autoPalette: true, wallpaper: 'original',
   weatherLocation: null, calendarEvents: {}, colorMode: 'system', backgroundBlur: 0, transparency: 8,
-  layout: [['hero','apps'],['weather','youtube','calendar']], locked: false, presets: [],
+  positions:null, playerLayout:false, layout: [['hero','music','apps'],['weather','youtube','calendar']], locked: false, presets: [],
   width: '1140', spacing: '14', scale:'56', columns:'5', gradients:true, dim:8,
   showFilter:true, labels:true, showAdd:true, numbers:true, newTab:false, searchTab:false,
   digital:true, analog:true, secondsHand:true, units:'celsius', firstDay:'0', agenda:true,
@@ -602,6 +603,14 @@ async function init() {
       })
     );
     state = {...defaults, ...saved};
+    if (!state.playerLayout) {
+      if (!state.layout.flat().includes('music') && localRead('music-enabled') !== false) {
+        const lane = state.layout.find(col=>col.includes('hero')) || state.layout.find(col=>col.length);
+        lane.splice(lane.indexOf('hero')+1,0,'music');
+      }
+      await save('layout',state.layout);
+      await save('playerLayout',true);
+    }
   } catch { notify('Could not read saved preferences.'); }
 
   await upgradeLauncher();

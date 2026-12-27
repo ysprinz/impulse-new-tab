@@ -13,10 +13,32 @@
 <link rel="stylesheet" href="glass/utils.css">
 <link rel="stylesheet" href="glass/theme.css">
 <script defer src="glass/ui.js"></script>
+<script defer src="player.js"></script>
+<link rel="stylesheet" href="player.css">
+<script src="grid.js" defer></script>
+<link rel="stylesheet" href="grid.css">
 </head>
 <body>
 <div class="wallpaper"></div>
 <button id="floating-settings" class="action" data-open="settings" hidden><span data-icon="sliders"></span>Customize</button>
+<section class="panel" id="music" aria-label="Now playing" hidden>
+  <button id="music-connect" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4v12a4 4 0 1 0 2 3V9l9-2V2z"/></svg> Connect browser player</button>
+  <div id="idle-player">♫ &nbsp; Now playing · Waiting for audio</div>
+  <div id="transport" hidden>
+    <button id="cover" aria-label="Open playing tab" title="Open playing tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4v12a4 4 0 1 0 2 3V9l9-2V2z"/></svg><img alt="" hidden referrerpolicy="no-referrer"></button>
+    <div class="track"><small><i></i><i></i><i></i><i></i><span id="music-status">Now playing</span></small>
+      <strong id="track-name"></strong><span id="artist"></span></div>
+    <div id="tab-controls" hidden><button id="tab-sound">Mute tab</button><button id="tab-open">Open tab</button></div>
+    <div class="playback">
+      <button id="previous-track" aria-label="Previous track" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 5h3v14H5zM19 5v14L9 12z"/></svg></button>
+      <button id="back-ten" aria-label="Back 10 seconds"><svg viewBox="0 0 28 28" aria-hidden="true"><g transform=""><path d="M8 2v6h6 M8 8a10 10 0 1 1-3 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="14" y="19" fill="currentColor" text-anchor="middle" font-size="10" font-weight="700">10</text></svg></button>
+      <button id="play-toggle" aria-label="Pause"></button>
+      <button id="next-track" aria-label="Next track" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h3v14h-3zM5 5v14l10-7z"/></svg></button>
+      <button id="next-ten" aria-label="Forward 10 seconds"><svg viewBox="0 0 28 28" aria-hidden="true"><g transform="translate(28 0) scale(-1 1)"><path d="M8 2v6h6 M8 8a10 10 0 1 1-3 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="14" y="19" fill="currentColor" text-anchor="middle" font-size="10" font-weight="700">10</text></svg></button>
+    </div>
+    <div id="timeline"><span id="elapsed"></span><input id="seek" aria-label="Playback position" type="range" min="0" step=".1"><span id="length"></span></div>
+  </div>
+</section>
 <main class="shell">
   <div class="lane" id="main-lane">
   <section class="hero panel">
@@ -211,7 +233,7 @@
         <div class="section-head"><h3>Layout presets</h3><button class="pill" id="snapshot"><span data-icon="save"></span>Save as preset</button></div>
         <div id="builtins"></div>
         <div id="saved-layouts"></div>
-        <div class="section-head"><h3>Arrange widgets</h3><button class="pill" id="more-widgets"><span data-icon="plus"></span>Widgets</button></div>
+        <div class="section-head"><button class="action grid-start">Edit widget positions</button><button class="pill" id="more-widgets"><span data-icon="plus"></span>Widgets</button></div>
         <p class="muted" id="move-help">Drag rows between columns or use the arrows. On small screens, Main appears first.</p>
         <div id="arrange"></div>
         <div class="group">
@@ -221,6 +243,7 @@
       </section>
       <section id="widgets" class="page" hidden>
         <div class="section-head"><h3>Widget library</h3><button class="pill" id="arrange-link">Arrange <span data-icon="arrow"></span></button></div>
+        <button class="action grid-start">Edit widget positions</button>
         <div id="catalog"></div>
         <div class="group"><h3>Weather &amp; calendar</h3>
           <label>Temperature<select id="units"><option value="celsius">Celsius</option><option value="fahrenheit">Fahrenheit</option></select></label>
@@ -243,6 +266,11 @@
         <div id="app-library"></div>
       </section>
       <section id="general" class="page" hidden>
+        <div class="group" id="music-options" hidden><h3>Now playing</h3>
+          <label class="settings-toggle">Show browser player<input type="checkbox" id="music-enabled" role="switch"></label>
+          <p class="muted">Connect to control audio and video across websites. Impulse checks audible tabs and the last player while this page is visible.</p>
+          <button class="action" id="music-access">Connect player</button>
+        </div>
         <div class="group"><h3>Greeting &amp; clock</h3>
           <label>Greeting name <input id="name" maxlength="32" placeholder="Your name"></label>
           <label>Time format<select id="format"><option value="24">24-hour</option><option value="12">12-hour</option></select></label>
@@ -298,5 +326,6 @@
 </form></dialog>
 <div id="file-drop" hidden><span data-icon="wallpaper"></span>Drop to set wallpaper</div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="grid-tools" hidden><button class="pill" id="grid-reset">Reset grid</button><button class="pill" id="grid-cancel">Cancel</button><button class="action" id="grid-done">Done</button></div>
 </body>
 </html>
