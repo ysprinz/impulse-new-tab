@@ -2,15 +2,23 @@
 
 Turn a new tab into a workspace for search, shortcuts, music and the day ahead. Choose from 22 widgets and switch between Personal, Study, Work and Gaming desktops.
 
-**[Download 4.0.1 for Chromium](https://github.com/ysprinz/impulse-new-tab/releases/download/v4.0.1/impulse-new-tab.zip)** · [Installation](#installation) · [All features](#features) · [Screenshots](#screenshots) · [Keyboard shortcuts](#keyboard-shortcuts) · [Privacy](PRIVACY.md)
+**[Download 4.0.2 for Chromium](https://github.com/ysprinz/impulse-new-tab/releases/download/v4.0.2/impulse-new-tab.zip)** · [Installation](#installation) · [All features](#features) · [Screenshots](#screenshots) · [Keyboard shortcuts](#keyboard-shortcuts) · [Privacy](PRIVACY.md)
 
-![Impulse 4.0.1 in Brave with a Tokyo forecast, shortcuts and the optional activity island](docs/dark.png)
+![Impulse 4.0.2 in Brave with a Tokyo forecast, shortcuts and the optional activity island](docs/dark.png)
 
-**New in 4.0.1** — Liquid Glass runs on the home page. Customize uses native buttons, sliders and switches without the glass renderer. Enable the extras you want in **Customize → Desktops & tools** or **Preferences → Now playing**.
+**New in 4.0.2** — Pinned icons now use the same Liquid Glass as the home page buttons. Hover numbers are gone. Press **1–9** to open the first nine shortcuts, or turn off number keys under **Customize → Preferences**.
 
 ## Screenshots
 
 Captured in a clean Brave profile with Tokyo as the example weather location. Click a preview for the full screenshot.
+
+### Shortcut icons
+
+[![Liquid Glass around the 15 pinned shortcut icons](docs/shortcuts.png)](docs/shortcuts.png)
+
+Choose **Customize → Appearance → Liquid Glass buttons on home page** to toggle the effect. Classic mode and reduced motion use the standard icons. Settings stay glass-free.
+
+### Light mode and customization
 
 ![Light mode with an alternate wallpaper](docs/preview.png)
 

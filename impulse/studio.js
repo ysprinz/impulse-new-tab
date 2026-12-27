@@ -356,7 +356,7 @@ function initStudio() {
       syncPrefs();
       if (key==='units') document.dispatchEvent(new Event('forecast-change'));
       if (key==='firstDay') document.dispatchEvent(new Event('calendar-change'));
-      if (['showAdd','showFilter','numbers','newTab'].includes(key)) renderLinks();
+      if (['showAdd','showFilter','newTab'].includes(key)) renderLinks();
     });
   }
   for (const range of document.querySelectorAll("input[type=range]")) {
@@ -549,7 +549,7 @@ function watchSavedChanges() {
     if (['layout','weatherLocation','units'].includes(key)) document.dispatchEvent(new Event('forecast-change'));
     if (preferenceKeys.includes(key)) {
       syncPrefs();
-      if (key==='newTab'||key==='numbers') renderLinks();
+      if (key==='newTab') renderLinks();
     }
     if (['wall','motion','name','engine','format','palette','autoPalette','wallpaper','backgroundBlur','transparency','colorMode'].includes(key)) {
       const field=$(key);

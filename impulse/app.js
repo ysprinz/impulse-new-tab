@@ -483,12 +483,6 @@ function renderLinks() {
     tile.setAttribute('aria-label',name);
     if (state.newTab) { tile.target='_blank'; tile.rel='noopener'; }
     tile.title = name;
-    if (state.numbers && index < 9) {
-      const key = document.createElement('kbd');
-      key.textContent = index + 1;
-      key.setAttribute('aria-hidden', 'true');
-      tile.append(key);
-    }
     const badge = document.createElement('span');
     badge.className = 'tile-icon';
     const logo = shortcutLogos.get(host);

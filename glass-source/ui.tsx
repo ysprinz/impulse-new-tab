@@ -28,16 +28,16 @@ function render(){
 const candidates = [
  'button.tool','button.pill','button.action','.search button','#youtube-form button',
  '.playback button','#tab-controls button','#sound-row button','#island button',
- '#calculator button','#music-connect'
+ '#calculator button','#music-connect','#links .tile-icon'
 ].join(',')
-const mounted = new Map<HTMLButtonElement,any>()
+const mounted = new Map<HTMLElement,any>()
 let pending = 0
 function syncButtons(){
  pending=0
  const finish=document.documentElement.dataset.finish
  render()
  const active=enabled()
- const targets=new Set<HTMLButtonElement>()
+ const targets=new Set<HTMLElement>()
  if(active){
    for(const area of home)for(const node of area.matches(candidates)?[area]:area.querySelectorAll(candidates)){
      if(node.closest('#glass-tools,[hidden]'))continue
@@ -64,12 +64,13 @@ function syncButtons(){
      mounted.set(node,entry)
    }
    const tinted=node.matches('.action,#play-toggle,#tab-open,[aria-current="true"],[aria-pressed="true"],.search button')
-   const key=finish+':'+tinted+':'+node.disabled
+   const disabled=node.matches(':disabled')
+   const key=finish+':'+tinted+':'+disabled
    if(entry.key===key)continue
    entry.key=key
    entry.root.render(
      <GlassButton asChild size="sm" surface={finish} material={tinted?'tinted':'clear'}
-       className="kit-lens" aria-disabled={node.disabled} pull={false}>
+       className="kit-lens" aria-disabled={disabled} pull={false}>
        <span/>
      </GlassButton>
    )

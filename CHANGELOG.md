@@ -1,5 +1,11 @@
 # Release notes
 
+## 4.0.2
+
+- Extended the home page Liquid Glass buttons to shortcut icons.
+- Removed number badges on hover and keyboard focus. The optional 1–9 bindings still work.
+- Updated the screenshot gallery and added a close-up of the shortcut grid.
+
 ## 4.0.1
 
 - Limited Liquid Glass to the dashboard. Settings use native controls without WebGL canvases or backdrop blur.

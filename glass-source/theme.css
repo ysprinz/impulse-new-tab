@@ -54,16 +54,22 @@ html[data-finish]:not([data-finish=classic]) .action:hover {transform:translateY
 @media(min-width:800px) {.panel:not(:hover) .panel-grip {opacity:0}}
 
 /* GlassButton asChild fills the existing hit area without nesting interactive controls. */
-button.kit-control {isolation:isolate;position:relative}
-button.kit-control>.kit-mount {
+.kit-control {isolation:isolate;position:relative}
+.kit-control>.kit-mount {
  position:absolute;inset:0;border-radius:inherit;z-index:-1;
  background:inherit;box-shadow:none;pointer-events:auto
 }
-button.kit-control .kit-lens {
+.kit-control .kit-lens {
  display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;
  padding:0;background:inherit;border:0;box-shadow:none;isolation:isolate;pointer-events:auto
 }
-button.kit-control>:not(.kit-mount) {pointer-events:none}
-html.glass-buttons button.kit-control:not(.action,#play-toggle,#tab-open,[aria-current=true],[aria-pressed=true],.search button)>.kit-mount {background:#ffffff25}
-html.glass-buttons button.kit-control:has(.kit-lens[data-glass-ready]) {box-shadow:none}
+.kit-control>:not(.kit-mount) {pointer-events:none}
+html.glass-buttons .kit-control:not(.action,#play-toggle,#tab-open,[aria-current=true],[aria-pressed=true],.search button)>.kit-mount {background:#ffffff25}
+html.glass-buttons .kit-control:has(.kit-lens[data-glass-ready]) {box-shadow:none}
 html.glass-buttons .month-buttons .tool {height:30px;min-height:30px}
+
+/* Give the lens a visible rim without changing the anchor or grid footprint. */
+.tile-icon.kit-control {border-radius:27%}
+.tile-icon.kit-control>.kit-mount {inset:-5%;border-radius:inherit}
+.tile-icon.kit-control .kit-lens {box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #fff4}
+.tile-icon.kit-control img {transform:scale(.88)}
