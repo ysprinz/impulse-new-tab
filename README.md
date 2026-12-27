@@ -1,12 +1,25 @@
 # Impulse New Tab
 
-A customizable new tab page for Helium and Brave. Arrange your shortcuts and widgets, drop in a wallpaper, and let the dashboard pick up its colors.
+A customizable new tab page for Chromium browsers, with experimental Firefox and WebKit downloads. Arrange your shortcuts and widgets, drop in a wallpaper, and let the dashboard pick up its colors.
 
-**[Download v3.4.0](https://github.com/ysprinz/impulse-new-tab/releases/download/v3.4.0/impulse-new-tab.zip)** · [Installation](#installation) · [Screenshots](#screenshots) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+**[Download v3.5.0](https://github.com/ysprinz/impulse-new-tab/releases/download/v3.5.0/impulse-new-tab.zip)** · [Installation](#installation) · [Screenshots](#screenshots) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 
 ![Impulse 3.4 in Helium with Hybrid glass, a Tokyo forecast, shortcuts and a calendar](docs/dark.png)
 
 ## Installation
+
+### Choose your desktop download
+
+| Browser | Package | How to open it |
+| --- | --- | --- |
+| Chrome, Brave, Helium, Edge and other Chromium browsers | [Chromium ZIP](https://github.com/ysprinz/impulse-new-tab/releases/latest/download/impulse-new-tab.zip) | Follow steps 1–5 below. |
+| Firefox | [Firefox ZIP](https://github.com/ysprinz/impulse-new-tab/releases/latest/download/impulse-firefox.zip) | Extract it. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select **manifest.json**. Open a new tab. Repeat after restarting Firefox. |
+| Safari and other WebKit browsers | [Standalone WebKit ZIP](https://github.com/ysprinz/impulse-new-tab/releases/latest/download/impulse-webkit.zip) | Extract everything. Open **impulse → index.html** and bookmark it. Set it as your homepage if your browser allows local pages. |
+| Safari developers | [Safari extension source](https://github.com/ysprinz/impulse-new-tab/releases/latest/download/impulse-safari-source.zip) | See **BUILD.txt**. Requires macOS and Xcode. |
+
+The [Firefox temporary add-on](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) is unsigned and untested in Firefox. The standalone page was smoke-tested in WebKitGTK. It cannot automatically replace new tabs, and local file storage and weather access vary by browser. The [Safari source](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari) has not been built or signed.
+
+### Chromium installation
 
 Use this guide on a computer. You only need a ZIP file and your browser. No terminal, GitHub account or coding tools required.
 

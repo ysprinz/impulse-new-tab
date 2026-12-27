@@ -52,13 +52,19 @@ function initWeather() {
       daily: 'temperature_2m_max,temperature_2m_min,weather_code', forecast_days: 3
     });
     try {
-      const {current, daily, current_units: units} = await weatherJSON(url);
+      const cached = localRead('forecast-cache');
+      const fresh = cached?.url === url.href && Date.now() - cached.time < 600000;
+      const data = fresh ? cached.data : await weatherJSON(url);
+      if (!fresh && version === forecastVersion) {
+        try { localStorage.setItem('impulse-forecast-cache', JSON.stringify({url:url.href,time:Date.now(),data})); } catch {}
+      }
+      const {current, daily, current_units: units} = data;
       if (version !== forecastVersion) return;
       const format = (value) => Math.round(value) + units.temperature_2m;
       $('weather-current').textContent = format(current.temperature_2m);
       $('weather-current').hidden = false;
       $('weather-glyph').dataset.condition = current.weather_code === 3 ? 'overcast' : weatherGlyph(current.weather_code);
-      replayMotion($('weather-current'), 'month-reveal');
+      if (!fresh) replayMotion($('weather-current'), 'month-reveal');
       $('weather-status').textContent = weatherLabel(current.weather_code) + ' · Feels like ' + format(current.apparent_temperature);
       daily.time.forEach((date, index) => {
         const day = document.createElement('div');

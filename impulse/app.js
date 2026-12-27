@@ -103,7 +103,7 @@ const defaults = {
   digital:true, analog:true, secondsHand:true, units:'celsius', firstDay:'0', agenda:true,
   tasks:[], zones:['America/New_York','Europe/London','Asia/Tokyo'], targetDate:null
 };
-const storage = globalThis.chrome?.storage?.local;
+
 let state = structuredClone(defaults);
 let editing = -1;
 let toastTimeout;
@@ -226,6 +226,7 @@ function updateSearchLabels() {
   $('filter').placeholder = compactSearch.matches ? 'Filter' : 'Filter shortcuts';
 }
 
+let startupColors;
 function applyTheme() {
   const version = ++paletteVersion;
   $('device-status').textContent='';
@@ -238,12 +239,17 @@ function applyTheme() {
     replayMotion(document.querySelector('.wallpaper'), 'wallpaper-reveal');
   }
   currentWallpaper = path;
-  if (!state.autoPalette || version === 1) setPalette(...(palettes[state.palette] || palettes.Tide));
-  if (state.autoPalette) {
-    wallpaperPalette(path).then((colors) => {
-      if (version === paletteVersion) setPalette(...colors);
-    }).catch(() => {});
-  }
+  const key = custom ? 'device-' + state.deviceRevision : path;
+  const cached = localRead('palette-cache');
+  if (state.autoPalette && cached?.key === key) {
+    setPalette(...cached.colors);
+  } else if (state.autoPalette) {
+    startupColors = wallpaperPalette(path).then(colors => {
+      if (version !== paletteVersion) return;
+      setPalette(...colors);
+      try { localStorage.setItem('impulse-palette-cache', JSON.stringify({key, colors})); } catch {}
+    }).catch(() => setPalette(...palettes.Tide));
+  } else setPalette(...(palettes[state.palette] || palettes.Tide));
   document.documentElement.classList.toggle('no-wall', !state.wall);
   document.documentElement.classList.toggle('no-motion', !state.motion);
   $('wall-name').textContent = state.wall ? custom ? 'My wallpaper' : wallpaperChoices.find(([id]) => id === state.wallpaper)?.[1] : 'Wallpaper off';
@@ -335,7 +341,8 @@ async function setupDevice() {
     $('wall').checked=true;
     applyTheme();
   };
-  await loadDevice();
+  if (state.wallpaper === 'device') await loadDevice();
+  else if (state.deviceRevision) void loadDevice();
   const overlay=$('file-drop');
   function hideDrop() { overlay.hidden=true; }
   for (const name of ['dragenter','dragover']) document.addEventListener(name,event=>{
@@ -588,7 +595,7 @@ async function upgradeLauncher() {
 
 async function init() {
   try {
-    const saved = storage ? await storage.get(defaults) : Object.fromEntries(
+    const saved = storage ? await startupPrefs ?? await storage.get(defaults) : Object.fromEntries(
       Object.keys(defaults).flatMap((key) => {
         const value = localRead(key);
         return value === null ? [] : [[key, value]];
@@ -735,6 +742,15 @@ async function init() {
   applyTheme();
   updateClock();
   setInterval(updateClock, 1000);
+  try { localStorage.setItem('impulse-base', getComputedStyle(document.body).backgroundColor); } catch {}
+  if (state.wall) {
+    const image = new Image();
+    image.src = currentWallpaper;
+    await Promise.race([
+      Promise.allSettled([image.decode(), startupColors]),
+      new Promise(resolve => setTimeout(resolve, 180))
+    ]);
+  }
 }
 function setFinish(value,persist=true) {
   if (persist) save('finish',value);
@@ -754,3 +770,5 @@ function visit(address, newTab) {
   else location.assign(address);
 }
 const dashboardReady = new Promise(resolve => document.addEventListener('DOMContentLoaded',resolve,{once:true})).then(init);
+
+dashboardReady.then(revealDashboard, revealDashboard);

@@ -389,3 +389,9 @@ dialog select option { color:var(--text); background:var(--surface); }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; }
 }
+
+/* Keep the unconfigured layout out of the first paint. */
+.starting body { visibility:hidden; background:transparent; }
+.starting .wallpaper { background:none !important; }
+.starting *, .starting *::before, .starting *::after { transition:none !important; }
+.shell .panel { animation:none; }

@@ -1,5 +1,11 @@
 # Release notes
 
+## 3.5.0
+
+- Read settings before the main scripts finish loading and hide the default layout during startup.
+- Cache wallpaper colors and reuse matching weather forecasts for ten minutes.
+- Add Firefox temporary-install, standalone WebKit and Safari source packages alongside Chromium.
+
 ## 3.4.0
 
 - Added Liquid, Frosted and Hybrid surfaces and retained Classic.
