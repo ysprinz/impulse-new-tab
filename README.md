@@ -1,10 +1,24 @@
 # Impulse New Tab
 
-A customizable new tab page for Chromium browsers, with experimental Firefox and WebKit downloads. Arrange your shortcuts and widgets, drop in a wallpaper, and let the dashboard pick up its colors.
+Turn a new tab into a workspace for search, shortcuts, music and the day ahead. Choose from 22 widgets and switch between Personal, Study, Work and Gaming desktops.
 
-**[Download v3.5.0](https://github.com/ysprinz/impulse-new-tab/releases/download/v3.5.0/impulse-new-tab.zip)** · [Installation](#installation) · [Screenshots](#screenshots) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+**[Download 4.0.1 for Chromium](https://github.com/ysprinz/impulse-new-tab/releases/download/v4.0.1/impulse-new-tab.zip)** · [Installation](#installation) · [All features](#features) · [Screenshots](#screenshots) · [Keyboard shortcuts](#keyboard-shortcuts) · [Privacy](PRIVACY.md)
 
-![Impulse 3.4 in Helium with Hybrid glass, a Tokyo forecast, shortcuts and a calendar](docs/dark.png)
+![Impulse 4.0.1 in Brave with a Tokyo forecast, shortcuts and the optional activity island](docs/dark.png)
+
+**New in 4.0.1** — Liquid Glass runs on the home page. Customize uses native buttons, sliders and switches without the glass renderer. Enable the extras you want in **Customize → Desktops & tools** or **Preferences → Now playing**.
+
+## Screenshots
+
+Captured in a clean Brave profile with Tokyo as the example weather location. Click a preview for the full screenshot.
+
+![Light mode with an alternate wallpaper](docs/preview.png)
+
+| Appearance | Widgets | Layout |
+| --- | --- | --- |
+| [![Native appearance controls](docs/settings.png)](docs/settings.png) | [![Searchable widget library](docs/widgets.png)](docs/widgets.png) | [![Layout and presets](docs/layout.png)](docs/layout.png) |
+| **Wallpapers** | **Desktops & tools** | **Playback preferences** |
+| [![Wallpaper gallery](docs/wallpaper.png)](docs/wallpaper.png) | [![Desktops and optional tools](docs/desktops.png)](docs/desktops.png) | [![Optional music features](docs/preferences.png)](docs/preferences.png) |
 
 ## Installation
 
@@ -110,9 +124,53 @@ These instructions cover desktop Chromium browsers that allow both local Manifes
 
 Browser screenshots and further instructions from [Google Chrome for Developers](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) and [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading). Their examples show sample extensions. Look for **Impulse New Tab** on your computer.
 
-## Make it yours
+## Features
 
-### Arrange your dashboard (3.7.0 source build)
+### Search and shortcuts
+
+- **Web search** accepts a URL or a query. Choose a provider in Preferences, including Brave Search, DuckDuckGo and Google. YouTube has a separate search field.
+- **Universal search** can include shortcuts, open tabs, bookmarks and history. Enable suggestions and the sources you want in **Desktops & tools**. Use the arrow keys and Enter to select a result.
+- **Commands** opens with **Alt + K** or the Open commands button in Desktops & tools. Search actions, switch desktops, open the timer or find a site.
+- **Minimal mode** shows only a clock and search. Press Esc to return.
+
+[![Command palette](docs/commands.png)](docs/commands.png)
+
+### Desktops, themes and activity
+
+| Feature | How to use it |
+| --- | --- |
+| Desktops | Open **Customize → Desktops & tools**. Personal, Study, Work and Gaming remember layouts, stacks, shortcuts and appearance. Tasks, notes and calendar entries stay shared. |
+| Activity island | Enable the island to see the time, track, timer and download activity. Click its center for a timer. Download access and timer notifications are separate switches. |
+| Live wallpapers | Drop a WebM or MP4 up to 100 MB on the page or use **Wallpaper → Choose video**. Videos loop silently. Pause or remove the video to use still artwork. |
+| Glass and motion | In Appearance, choose a home surface and turn glass buttons on or off. Desktops & tools adds refraction, reflection, spring animations, wallpaper parallax and tinted icons. |
+| Automatic colors | Match the palette to your wallpaper, use system light or dark mode, or enable the sunrise and sunset schedule based on your weather city. |
+| Export and import | Save a JSON setup file in **Desktops & tools**. Import replaces your current setup. Export a backup first. Keep files private because they include personal data. Device media and browser permissions stay local. |
+
+### Widget library
+
+Use **Customize → Widgets** to find, add or hide a widget. The dashboard includes these 22 choices.
+
+| Group | Widgets and capabilities |
+| --- | --- |
+| Start | Greeting and search with digital and analog clocks, shortcut launcher, weather and forecast, YouTube search, Wikipedia answers |
+| Planning | Monthly calendar with local events, Up next, tasks, world clock, countdown, Google Calendar |
+| Listening | Now playing with cover colors, supported browser controls and a shortcut back to the source tab |
+| Daily tools | Calculator, currency and unit conversion, dictionary and translation, Markdown sticky notes, daily habits and streaks |
+| Activity | GitHub public contribution heatmap, RSS and Atom reader, screen time, download speed test, device and battery information |
+
+**Calendar** — Embed a public Google Calendar ID or import individual events from an ICS file into the local calendar. Recurring series are skipped. This does not sync changes back to Google.
+
+**Screen time** — Enable tracking to estimate focused website time at one-minute intervals. Clear the local counts from Desktops & tools. The speed test uses a 5 MB download. Battery status depends on browser support.
+
+**Music** — In Preferences, enable volume and mute, the playing-tab switcher, expanded player, spinning vinyl and cover gradient separately. The expanded player includes fullscreen and an optional live spectrum. Select the playing tab and share its audio when prompted. The visualizer stops sharing when closed.
+
+### Resize and stack
+
+Drag a widget’s lower-right corner in edit mode to change width and minimum height. To stack widgets, assign two eligible widgets in the same column to Stack A, B or C. Swipe or use the arrows to switch. Greeting, YouTube and Now playing stay independent.
+
+
+
+### Arrange your dashboard
 
 1. Open **Customize → Widgets**. Choose **Now playing** or any other widget to add or hide it.
 2. Click **Edit widget positions**. Unlock your layout first if you applied a locked preset.
@@ -133,22 +191,13 @@ Free placement works in windows at least 810 pixels wide. Narrower windows use c
 - **Widgets** — Combine search, shortcuts, weather, YouTube search, calendar, tasks, upcoming events, world clock, countdown and calculator. Drag a panel by its top grip or use the arrows in **Customize → Layout**.
 - **Presets** — Start with Classic, Essentials or Planner. Save your own layout to capture widget positions and pinned sites. Applying a saved preset locks the layout. Unlock it in Customize to edit again.
 
-## Screenshots
-
-Captured in Helium using a clean profile and Tokyo as the example weather location.
-
-![Light mode with Hybrid glass](docs/preview.png)
-
-| Glass controls | Layout editor | Wallpaper picker |
-| --- | --- | --- |
-| [![Appearance settings](docs/settings.png)](docs/settings.png) | [![Layout presets](docs/layout.png)](docs/layout.png) | [![Wallpapers](docs/wallpaper.png)](docs/wallpaper.png) |
-
 ## Keyboard shortcuts
 
 Click the page first if the browser address bar has focus.
 
 | Key | Action |
 | --- | --- |
+| `Alt + K` | Commands on Chromium. `Ctrl + K` also works if the browser passes it to the page. |
 | `/` | Focus web search |
 | `.` | Filter shortcuts |
 | `1`–`9` | Open a pinned site |
@@ -174,11 +223,11 @@ npm ci
 bash build.sh
 ```
 
-Reload the extension after changing files. See [Contributing](CONTRIBUTING.md) for testing guidance.
+Run `python3 package.py` from the repository root to generate all four ZIPs. Reload the extension after changing files. See [Contributing](CONTRIBUTING.md) for testing guidance.
 
 ## Credits
 
-Inspired by [Illogical Impulse](https://github.com/end-4/dots-hyprland). The buttons, tabs, sliders and switches use [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) by Bilal Abdullah Gürşen with CSS fallbacks for browsers without WebGL2. Widget panels use custom CSS.
+Inspired by [Illogical Impulse](https://github.com/end-4/dots-hyprland). Home page buttons use [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) by Bilal Abdullah Gürşen with CSS fallbacks for browsers without WebGL2. Widget panels use custom CSS.
 
 [Component notices](impulse/glass/NOTICES.txt) · [App icon sources](impulse/assets/app-store/SOURCES.md) · [Tabler license](impulse/assets/tabler/LICENSE) · [Font licenses](impulse/assets/)
 

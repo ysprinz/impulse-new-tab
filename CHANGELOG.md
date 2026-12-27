@@ -1,5 +1,13 @@
 # Release notes
 
+## 4.0.1
+
+- Limited Liquid Glass to the dashboard. Settings use native controls without WebGL canvases or backdrop blur.
+- Added four desktops, resizable widgets, stacks, setup import and export, commands and optional search sources.
+- Added ten widgets, the activity island, timers, minimal mode, silent video wallpapers and optional visual effects.
+- Added expanded playback, vinyl, volume, source selection and an opt-in spectrum. Fixed stale play icons after switching from tab controls.
+- Refreshed the screenshot gallery and installation guide.
+
 ## 3.7.2
 
 - Added inline Wikipedia answers with related topics and a rounded focus indicator.

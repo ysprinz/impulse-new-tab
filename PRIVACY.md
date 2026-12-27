@@ -13,3 +13,9 @@ The dashboard caches the last background color, wallpaper palette and forecast (
 Before connecting, Impulse checks whether any tab is audible to show basic mute and open-tab controls and the connection button. Connecting grants optional HTTP and HTTPS site access. While a new tab is visible, the player uses the scripting permission to inspect audio and video elements in audible tabs and the most recent player, including embedded frames. It reads track metadata, page title, playback state and timing, and controls playback on request. Track information stays in memory. Loading artwork can contact the HTTPS image host supplied by the media site. Disconnect in Customize → Preferences to revoke optional access.
 
 Submitting Ask Wikipedia sends the search terms to English Wikipedia. Results appear on the dashboard. The widget does not store a search history.
+
+## 4.0 local test features
+
+Optional bookmark, tab and history lookups run locally. Downloads access shows active transfers. With screen time enabled, the background worker samples the focused, non-private website once a minute while active and stores the current day's minute counts by hostname locally. Disabling sampling stops future updates. Clear counts in Desktops & tools. Alarms support the timer and optional sampling. Optional notifications report timer completion.
+
+GitHub activity sends the entered account to github.com. The RSS reader contacts the chosen HTTPS host. A public calendar embed contacts Google Calendar. An ICS import is parsed on device. Currency conversion sends the currency pair to Frankfurter. DictionaryAPI and MyMemory receive submitted text. Speed testing downloads from Cloudflare. Notes, habits, layouts and media stay in the local profile unless included in a setup export. Exports contain personal information. The expanded player only analyzes audio after the user selects a source. It does not store or upload a recording.

@@ -14,8 +14,9 @@ const icons = {
 };
 
 function icon(name) {
+  if(name.startsWith('tool-'))return element('span','os-glyph',toolSpecs[name.slice(5)][1]);
   const symbol = document.createElement('span');
-  if (name==='equalizer') { symbol.textContent='♫'; return symbol; }
+  if (name==='equalizer') return element('span','os-glyph','♫');
   symbol.className = 'material-symbol';
   symbol.setAttribute('aria-hidden', 'true');
   symbol.textContent = icons[name] || name;
@@ -98,7 +99,7 @@ const defaults = {
   name: '', engine: 'Brave Search', format: '24', motion: true, wall: true,
   finish:'hybrid', deviceRevision: 0, palette: 'Tide', links: null, launcherVersion: 0, autoPalette: true, wallpaper: 'original',
   weatherLocation: null, calendarEvents: {}, colorMode: 'system', backgroundBlur: 0, transparency: 8,
-  positions:null, playerLayout:false, wikiLayout:false, layout: [['hero','music','apps'],['weather','youtube','wiki','calendar']], locked: false, presets: [],
+  sunMode:false, stacks:{}, positions:null, playerLayout:false, wikiLayout:false, layout: [['hero','music','apps'],['weather','youtube','wiki','calendar']], locked: false, presets: [],
   width: '1140', spacing: '14', scale:'56', columns:'5', gradients:true, dim:8,
   showFilter:true, labels:true, showAdd:true, numbers:true, newTab:false, searchTab:false,
   digital:true, analog:true, secondsHand:true, units:'celsius', firstDay:'0', agenda:true,
@@ -115,6 +116,7 @@ function localRead(key) {
 }
 
 function notify(message) {
+  document.dispatchEvent(new CustomEvent('impulse-notice',{detail:message}));
   $('toast').textContent = message;
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => { $('toast').textContent = ''; }, 2800);
@@ -207,7 +209,7 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 function applyAppearance() {
   const root = document.documentElement;
-  const light = state.colorMode === 'light' || (state.colorMode === 'system' && !systemDark.matches);
+  const light = state.sunMode && state.weatherLocation ? daylight() : state.colorMode === 'light' || (state.colorMode === 'system' && !systemDark.matches);
   root.classList.toggle('light-mode', light);
   root.style.setProperty('--background-blur', state.backgroundBlur + 'px');
   root.style.setProperty('--panel-opacity', (100 - state.transparency) + '%');
@@ -266,7 +268,7 @@ function applyTheme() {
 }
 
 let deviceURL, deviceVersion=0;
-function wallpaperStore(action,blob) {
+function wallpaperStore(action,blob,key='device') {
   return new Promise((resolve,reject)=>{
     const request=indexedDB.open('impulse-wallpapers',1);
     request.onupgradeneeded=()=>request.result.createObjectStore('images');
@@ -275,7 +277,7 @@ function wallpaperStore(action,blob) {
       const db=request.result;
       const tx=db.transaction('images',action==='get'?'readonly':'readwrite');
       const store=tx.objectStore('images');
-      const op=action==='put'?store.put(blob,'device'):store[action]('device');
+      const op=action==='put'?store.put(blob,key):store[action](key);
       tx.oncomplete=()=>{db.close();resolve(op.result)};
       tx.onabort=()=>{db.close();reject(tx.error)};
     };
@@ -363,6 +365,7 @@ async function setupDevice() {
     if ($('device-pick').disabled) return;
     const files=event.dataTransfer.files;
     if (files.length!==1) $('device-status').textContent='Drop one image at a time.';
+    else if (files[0].type.startsWith('video/')) {await setMovie(files[0]);return;}
     else await changeDevice(files[0]);
     if (!$('settings').open) notify($('device-status').textContent);
     else showPage('background');
@@ -602,7 +605,7 @@ async function init() {
         return value === null ? [] : [[key, value]];
       })
     );
-    state = {...defaults, ...saved};
+    state = {...defaults, ...Object.fromEntries(Object.entries(saved).filter(([k])=>Object.hasOwn(defaults,k)))};
     if (!state.wikiLayout) {
       if (!state.locked && !state.layout.flat().includes('wiki')) {
         const lane = state.layout.find(col=>col.includes('youtube')) || state.layout[1];
@@ -776,7 +779,7 @@ function setFinish(value,persist=true) {
 }
 document.addEventListener('pointermove',e=>{
   if (!state.motion || state.finish!=='hybrid' || e.pointerType==='touch') return;
-  const panel=e.target.closest('.panel, .workspace');
+  const panel=e.target.closest('.shell .panel');
   if (!panel) return;
   const rect=panel.getBoundingClientRect();
   panel.style.setProperty('--beam-x', (e.clientX-rect.left)+'px');

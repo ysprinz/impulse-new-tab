@@ -2,11 +2,6 @@
 #glass-tools {display:flex;gap:9px;flex:none}
 #glass-tools .crystal-btn {height:46px;width:46px;padding:0;position:relative;border-radius:50%;background:#ffffff44;color:#122628;box-shadow:inset 0 1px 1px #ffffff8a,inset 0 -1px 1px #213c4425}
 #glass-tools .material-symbol {font-size:21px}
-#glass-tabs {max-width:100%;min-width:0}
-.finish-tabs {padding:4px;display:flex;gap:2px;border-radius:50px;background:var(--control);align-items:center;box-shadow:inset 0 1px 2px #0001}
-.finish-tabs [role=radio] {padding:0 14px;height:33px;display:inline-flex;align-items:center;justify-content:center;flex:1;font:570 13px var(--display);color:var(--text);border-radius:30px}
-.finish-tabs [data-glass-highlight] {background:var(--accent)}
-.finish-tabs [aria-checked=true] {color:var(--ink)}
 #settings #appearance {gap:12px}
 #appearance .settings-preview {height:124px}
 .hills {display:none}
@@ -17,7 +12,7 @@ html[data-finish]:not([data-finish=classic]) {
 }
 html[data-finish=liquid] {--frost:15px;--milk:calc(var(--panel-opacity) * .65);--shine:.8}
 html[data-finish=frosted] {--frost:46px;--milk:calc(var(--panel-opacity) * .94);--shine:.35}
-html[data-finish]:not([data-finish=classic]) :is(.panel,#settings,.workspace) {
+html[data-finish]:not([data-finish=classic]) .panel {
  backdrop-filter:blur(var(--frost)) saturate(135%);
  box-shadow:var(--lens-shadow);background-color:color-mix(in srgb,var(--surface) var(--milk),transparent);
 }
@@ -25,17 +20,14 @@ html[data-finish]:not([data-finish=classic]) .panel:not(.hero,.weather-widget,#c
 html[data-finish]:not([data-finish=classic]) .panel:is(.hero,.weather-widget,#countdown) {
  background-color:color-mix(in srgb,var(--tone,var(--accent)) var(--milk),#fff6);
 }
-html[data-finish]:not([data-finish=classic]) .panel::after,
-html[data-finish]:not([data-finish=classic]) .workspace::after {
+html[data-finish]:not([data-finish=classic]) .panel::after {
  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:1.5px;opacity:var(--shine);
  background:var(--glass-border);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
  width:auto;aspect-ratio:auto;animation:none;z-index:1;
 }
-html[data-finish=hybrid]:not(.no-motion) :is(.panel,.workspace):hover::after {
+html[data-finish=hybrid]:not(.no-motion) .panel:hover::after {
  background:radial-gradient(190px at var(--beam-x,50%) var(--beam-y,0),white,transparent),var(--glass-border);opacity:.95;
 }
-html[data-finish]:not([data-finish=classic]) .workspace {position:relative;background-color:color-mix(in srgb,var(--surface) 86%,transparent)}
-html[data-finish]:not([data-finish=classic]) #settings {background-color:color-mix(in srgb,var(--base) 65%,transparent)}
 html[data-finish]:not([data-finish=classic]) .hero::before {background:repeating-radial-gradient(ellipse at center,#ffffff14 0 26px,#2444500a 27px 52px);width:69%;right:-22%;top:-57%;border-radius:50%}
 html[data-finish]:not([data-finish=classic]) .hero .dial {filter:drop-shadow(0 6px 8px #11293019)}
 html[data-finish]:not([data-finish=classic]) #face {fill:#ffffff80;stroke:#ffffffa8;stroke-width:2}
@@ -44,8 +36,7 @@ html[data-finish]:not([data-finish=classic]) .hills {display:block;position:abso
 html[data-finish]:not([data-finish=classic]) .forecast {background:#ffffff63;backdrop-filter:blur(12px)}
 html[data-finish]:not([data-finish=classic]) .weather-widget:has(#weather-current[hidden]) .sky {right:9%;top:29%}
 html[data-finish]:not([data-finish=classic]) .cloud {filter:drop-shadow(0 6px 8px #29315721)}
-html[data-finish]:not([data-finish=classic]) :is(.pill,.action,.tool,.filter,.segments,.theme-mode) {box-shadow:inset 0 1px 1px #ffffff38,0 1px 3px #13242c09}
-html[data-finish]:not([data-finish=classic]) #settings .group {background:color-mix(in srgb,var(--surface) 45%,var(--control));box-shadow:inset 0 0 0 1px var(--line)}
+html[data-finish]:not([data-finish=classic]) .shell :is(.pill,.action,.tool,.filter) {box-shadow:inset 0 1px 1px #ffffff38,0 1px 3px #13242c09}
 html[data-finish]:not([data-finish=classic]) .tile-icon {filter:drop-shadow(0 4px 5px #0c142415)}
 html[data-finish]:not([data-finish=classic]) .calendar-day[aria-pressed=true] {box-shadow:inset 0 1px 2px #ffffffc2,0 3px 8px #0f24331a}
 html[data-finish]:not([data-finish=classic]) .calendar-widget {padding-block:20px}
@@ -58,23 +49,21 @@ html[data-finish]:not([data-finish=classic]) .action:hover {transform:translateY
  #glass-tools .crystal-btn {width:32px;height:32px}
  #glass-tools .material-symbol {font-size:17px}
 }
-@media(max-width:550px) {
- #glass-tabs {width:100%}
- .finish-tabs [role=radio] {padding:0 4px;font-size:12px}
-}
 @media(prefers-reduced-motion:reduce){html[data-finish=hybrid] .panel:hover::after {background:var(--glass-border)!important}}
-#appearance .enhanced > :not(#glass-controls),#glass-controls:empty {display:none}
-#glass-controls {grid-column:1/-1;min-width:0;padding:5px 3px}
-#glass-controls>[data-theme] {max-width:none;gap:1px}
-#glass-controls label {margin:0;min-height:22px;padding:0;font-weight:530}
-#glass-controls input {margin:0;padding:0;border:0}
-#glass-controls .glass-flips {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:7px}
-#glass-controls .glass-flips>div {gap:10px}
-#glass-controls [role=switch] {padding:0;min-height:0}
-#glass-controls [role=switch]:active {transform:none}
-#glass-controls canvas {pointer-events:none}
-#glass-controls .text-neutral-500 {color:var(--muted)}
-#glass-tabs [role=radio]:focus-visible,#glass-tools button:focus-visible {outline:2px solid currentColor}
-#settings .finish-row:has(#finish:not([hidden])) #glass-tabs {display:none}
-@media(max-width:480px) {#glass-controls .glass-flips>div {width:100%;justify-content:space-between}}
+#glass-tools button:focus-visible {outline:2px solid currentColor}
 @media(min-width:800px) {.panel:not(:hover) .panel-grip {opacity:0}}
+
+/* GlassButton asChild fills the existing hit area without nesting interactive controls. */
+button.kit-control {isolation:isolate;position:relative}
+button.kit-control>.kit-mount {
+ position:absolute;inset:0;border-radius:inherit;z-index:-1;
+ background:inherit;box-shadow:none;pointer-events:auto
+}
+button.kit-control .kit-lens {
+ display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;
+ padding:0;background:inherit;border:0;box-shadow:none;isolation:isolate;pointer-events:auto
+}
+button.kit-control>:not(.kit-mount) {pointer-events:none}
+html.glass-buttons button.kit-control:not(.action,#play-toggle,#tab-open,[aria-current=true],[aria-pressed=true],.search button)>.kit-mount {background:#ffffff25}
+html.glass-buttons button.kit-control:has(.kit-lens[data-glass-ready]) {box-shadow:none}
+html.glass-buttons .month-buttons .tool {height:30px;min-height:30px}

@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Impulse New Tab",
-  "version": "3.7.2",
+  "version": "4.0.1",
   "description": "A wallpaper-themed dashboard with custom layouts, shortcuts, weather, calendar and tasks.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
   "permissions": [
     "storage",
-    "scripting"
+    "scripting",
+    "alarms"
   ],
   "host_permissions": [
     "https://api.open-meteo.com/*",
@@ -23,5 +24,24 @@
   "optional_host_permissions": [
     "https://*/*",
     "http://*/*"
-  ]
+  ],
+  "optional_permissions": [
+    "bookmarks",
+    "history",
+    "tabs",
+    "downloads",
+    "notifications",
+    "idle"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "commands": {
+    "palette": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "Open Impulse commands"
+    }
+  }
 }

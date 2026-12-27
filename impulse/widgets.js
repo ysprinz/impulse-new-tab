@@ -102,6 +102,7 @@ function initWeather() {
         const label = [...new Set([city.name, city.admin1, city.country].filter(Boolean))].join(', ');
         results.append(button(label, () => {
           save('weatherLocation', {label, latitude: city.latitude, longitude: city.longitude});
+          if(state.sunMode)applyAppearance();
           $('weather-settings').close();
           refreshWeather();
         }));

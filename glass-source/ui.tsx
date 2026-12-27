@@ -1,38 +1,19 @@
 import {createRoot} from 'react-dom/client'
 import {GlassButton} from './src/components/liquid-glass/glass-button'
-import {GlassTabs} from './src/components/liquid-glass/glass-tabs'
-
-import Switch from './src/components/liquid-glass/controls/Switch'
-import RangeSlider from './src/components/liquid-glass/controls/RangeSlider'
-const group=document.querySelector('#appearance .group:last-child')
-const controls=document.createElement('div')
-controls.id='glass-controls'
-group.append(controls)
-const effects=createRoot(controls)
-const choices=['Liquid','Frosted','Hybrid','Classic'].map(label=>({label,value:label.toLowerCase()}))
-const slot=document.getElementById('glass-tabs')
 const tools=document.getElementById('glass-tools')
-const tabs=createRoot(slot), buttons=createRoot(tools)
+const buttons=createRoot(tools)
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const home=['.shell','#island','#floating-settings'].map(selector=>document.querySelector(selector))
+function enabled(){
+ return document.documentElement.classList.contains('glass-buttons') &&
+   document.documentElement.dataset.finish!=='classic' && state.motion && !reduce.matches
+}
+let lastSurface=''
 function render(){
- const value=document.documentElement.dataset.finish
- const surface=value==='classic'?'frosted':value
- const minimal=reduce.matches||!state.motion
- const visible=$('settings').open && !$('appearance').hidden
- const enhanced=!minimal && value!=='classic'
- const theme=document.documentElement.classList.contains('light-mode')?'light':'dark'
- const color=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
- const setRange=(key,n)=>{
-   const slider=$(key)
-   slider.value=n
-   slider.dispatchEvent(new Event('input'))
-   slider.dispatchEvent(new Event('change'))
- }
- group.classList.toggle('enhanced',enhanced)
- effects.render(visible&&enhanced?<>{[['backgroundBlur','Background blur (px)'],['transparency','Panel transparency (%)']].map(([key,label])=>
-  <RangeSlider key={key} size="sm" theme={theme} color={color} startIcon="none" endIcon="none" label={label} value={Number($(key).value)} max={Number($(key).max)} onChange={n=>setRange(key,n)} showValue/>)}
-  <div className="glass-flips">{[['gradients','Soft gradients'],['motion','Enable animations']].map(([key,label])=>
-   <Switch key={key} label={label} checked={state[key]} theme={theme} color={color} labelSide="left" size="sm" onChange={on=>{if (on!==state[key]) $(key).click()}}/>)}</div></>:null)
+ const enhanced=enabled()
+ const surface=enhanced?document.documentElement.dataset.finish:'off'
+ if(surface===lastSurface)return
+ lastSurface=surface
  tools.hidden=!enhanced
  for(const b of document.querySelectorAll('.search-row>.tool')) b.hidden=enhanced
  buttons.render(enhanced?['help','settings'].map((key,i)=>{
@@ -41,15 +22,76 @@ function render(){
      <span aria-hidden="true" className="material-symbol">{i?'tune':'keyboard'}</span>
    </GlassButton>
  }):null)
- slot.hidden=minimal
- $('finish').hidden=!minimal
- tabs.render(visible&&!minimal?<GlassTabs aria-label="Surface style" className="finish-tabs" size="sm" surface={surface} options={choices} value={value} onValueChange={setFinish} />:null)
+}
+
+// Observe only home page controls. Dialogs keep their native HTML controls.
+const candidates = [
+ 'button.tool','button.pill','button.action','.search button','#youtube-form button',
+ '.playback button','#tab-controls button','#sound-row button','#island button',
+ '#calculator button','#music-connect'
+].join(',')
+const mounted = new Map<HTMLButtonElement,any>()
+let pending = 0
+function syncButtons(){
+ pending=0
+ const finish=document.documentElement.dataset.finish
+ render()
+ const active=enabled()
+ const targets=new Set<HTMLButtonElement>()
+ if(active){
+   for(const area of home)for(const node of area.matches(candidates)?[area]:area.querySelectorAll(candidates)){
+     if(node.closest('#glass-tools,[hidden]'))continue
+     if(!node.getClientRects().length)continue
+     targets.add(node)
+   }
+ }
+ for(const [node,entry] of mounted){
+   if(targets.has(node)&&node.contains(entry.slot))continue
+   entry.root.unmount()
+   entry.slot.remove()
+   node.classList.remove('kit-control')
+   mounted.delete(node)
+ }
+ for(const node of targets){
+   let entry=mounted.get(node)
+   if(!entry){
+     const slot=document.createElement('span')
+     slot.className='kit-mount'
+     slot.setAttribute('aria-hidden','true')
+     node.prepend(slot)
+     node.classList.add('kit-control')
+     entry={slot,root:createRoot(slot)}
+     mounted.set(node,entry)
+   }
+   const tinted=node.matches('.action,#play-toggle,#tab-open,[aria-current="true"],[aria-pressed="true"],.search button')
+   const key=finish+':'+tinted+':'+node.disabled
+   if(entry.key===key)continue
+   entry.key=key
+   entry.root.render(
+     <GlassButton asChild size="sm" surface={finish} material={tinted?'tinted':'clear'}
+       className="kit-lens" aria-disabled={node.disabled} pull={false}>
+       <span/>
+     </GlassButton>
+   )
+ }
+}
+function scheduleButtons(){
+ if(!pending)pending=requestAnimationFrame(syncButtons)
 }
 dashboardReady.then(()=>{
- render()
- new MutationObserver(render).observe($('settings'),{attributes:true,attributeFilter:['open']})
- new MutationObserver(render).observe($('appearance'),{attributes:true,attributeFilter:['hidden']})
- new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-finish','class']})
- new MutationObserver(render).observe($('palettes'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']})
- reduce.addEventListener('change',render)
+ scheduleButtons()
+ const observer=new MutationObserver(changes=>{
+   for(const change of changes){
+     const el=change.target as Element
+     if(el.closest?.('.kit-mount,#glass-tools'))continue
+     if(change.type==='attributes'||[...change.addedNodes,...change.removedNodes].some(node=>node.nodeType===1)){
+       scheduleButtons()
+       return
+     }
+   }
+ })
+ for(const area of home)observer.observe(area,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-pressed','disabled']})
+ new MutationObserver(scheduleButtons).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-finish']})
+ reduce.addEventListener('change',scheduleButtons)
+ window.addEventListener('resize',scheduleButtons)
 })

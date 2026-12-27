@@ -19,9 +19,31 @@
 <script src="wiki.js" defer></script>
 <link rel="stylesheet" href="wiki.css">
 <link rel="stylesheet" href="grid.css">
+<link rel="stylesheet" href="os.css">
+<script defer src="tools.js"></script>
+<script defer src="os.js"></script>
 </head>
 <body>
-<div class="wallpaper"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="liquid-bend" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence baseFrequency=".006 .011" numOctaves="2" seed="23" result="waves"/>
+    <feDisplacementMap id="bend-map" in="SourceGraphic" in2="waves" xChannelSelector="R" yChannelSelector="G" scale="14"/>
+  </filter>
+</svg>
+<div class="wallpaper"><video id="live-wall" muted loop playsinline hidden></video></div>
+<div id="island" hidden><button id="desks" title="Switch desktop"></button><button id="activity" title="Activity and timer"></button><button id="commands" aria-label="Commands" title="Commands · Alt K">⌘</button></div>
+<div id="minimal" hidden><time></time><form><input type="search" placeholder="Search or enter an address" aria-label="Minimal search" required><button>↗</button></form><button class="pill">Exit minimal mode</button></div>
+<div id="suggestions" popover="manual"></div>
+<dialog id="stage"><button class="tool" id="stage-close" aria-label="Exit player">✕</button>
+<div id="record"><img alt="" hidden referrerpolicy="no-referrer"></div><h2></h2><p></p>
+<canvas width="720" height="100" id="spectrum"></canvas><div class="os-row"><button class="pill" id="stage-back">Previous</button><button class="action" id="stage-play">Play</button><button class="pill" id="stage-next">Next</button></div>
+<div class="os-row"><button class="pill" id="stage-source">Open tab</button><button class="pill" id="visualize">Visualize tab audio</button><button class="pill" id="full">Fullscreen</button></div>
+<small id="viz-status">Select a tab and share tab audio for a live spectrum.</small></dialog>
+<dialog id="quick"><header class="section-head"><h2>Commands</h2><button class="tool" data-close="quick">✕</button></header><input type="search" placeholder="Find an action, site or topic" aria-label="Find an action"><div class="results"></div></dialog>
+<dialog id="pulse"><header class="section-head"><h2>Activity</h2><button class="tool" data-close="pulse">✕</button></header>
+<div id="pulse-info"></div>
+<form id="timer-form"><input type="number" min="1" max="1440" value="25" required aria-label="Minutes"><span>min</span><button class="action">Start timer</button><button class="pill" type="button" id="timer-stop">Clear</button></form>
+<div id="transfers"></div><button class="pill" id="pulse-settings">Activity settings</button></dialog>
 <button id="floating-settings" class="action" data-open="settings" hidden><span data-icon="sliders"></span>Customize</button>
 <section class="panel" id="music" aria-label="Now playing" hidden>
   <canvas id="art-wash" width="16" height="8" aria-hidden="true"></canvas>
@@ -38,6 +60,11 @@
       <button id="play-toggle" aria-label="Pause"></button>
       <button id="next-track" aria-label="Next track" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h3v14h-3zM5 5v14l10-7z"/></svg></button>
       <button id="next-ten" aria-label="Forward 10 seconds"><svg viewBox="0 0 28 28" aria-hidden="true"><g transform="translate(28 0) scale(-1 1)"><path d="M8 2v6h6 M8 8a10 10 0 1 1-3 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="14" y="19" fill="currentColor" text-anchor="middle" font-size="10" font-weight="700">10</text></svg></button>
+    </div>
+    <div id="sound-row">
+      <select aria-label="Playing tab" id="audio-source"></select>
+      <button id="mute-audio" class="pill">Mute</button><input id="volume" type="range" min="0" max="100" aria-label="Volume">
+      <button id="expand-player" class="pill" title="Expand music player">Expand</button>
     </div>
     <div id="timeline"><span id="elapsed"></span><input id="seek" aria-label="Playback position" type="range" min="0" step=".1"><span id="length"></span></div>
   </div>
@@ -192,6 +219,7 @@
       <button data-page="layout"><i data-icon="view_quilt"></i>Layout</button>
       <button data-page="widgets"><i data-icon="widgets"></i>Widgets</button>
       <button data-page="launcher"><i data-icon="apps"></i>Shortcuts</button>
+      <button data-page="desktop"><i data-icon="view_quilt"></i>Desktops &amp; tools</button>
       <button data-page="general"><i data-icon="settings"></i>Preferences</button>
     </nav>
     <button class="pill" data-open="help"><span data-icon="keyboard"></span>Keyboard shortcuts</button>
@@ -205,7 +233,7 @@
           <b id="wall-name"></b>
           <button class="pill" id="open-wallpapers"><span data-icon="photo_library"></span>Change wallpaper</button>
         </div>
-        <div class="mode-row finish-row"><h3>Surface</h3><div id="glass-tabs"></div>
+        <div class="mode-row finish-row"><h3>Surface</h3>
           <select aria-label="Surface" id="finish"><option value="liquid">Liquid</option><option value="frosted">Frosted</option><option value="hybrid">Hybrid</option><option value="classic">Classic</option></select></div>
         <div class="mode-row"><h3>Color mode</h3>
           <div class="segments" id="modes">
@@ -215,6 +243,7 @@
           </div>
           <select id="colorMode" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
         </div>
+        <div class="group" id="button-look"></div>
         <div class="group tones">
           <div class="section-head"><h3>Color palette</h3><fieldset class="theme-mode"><legend hidden>Color source</legend>
             <label><input type="radio" name="theme-mode" id="autoPalette" value="wallpaper">Wallpaper</label>
@@ -234,6 +263,7 @@
         </div>
       </section>
       <section id="background" class="page" hidden>
+<div class="group"><h3>Live wallpaper</h3><div class="os-row"><button class="action" id="movie-btn">Choose video</button><button class="pill" id="movie-toggle">Pause</button><button class="pill" id="movie-clear">Remove</button><input type="file" id="movie" accept="video/mp4,video/webm" hidden></div><p class="muted" id="movie-info">MP4 or WebM · silent loop · up to 100 MB</p></div>
         <div class="group"><label class="settings-toggle">Show wallpaper<input id="wall" type="checkbox" role="switch"></label>
         <label>Wallpaper dimming<output id="dim-value"></output></label><input type="range" min="0" max="75" id="dim" aria-label="Wallpaper dimming"></div>
         <div class="group device-box"><span data-icon="upload"></span>
@@ -261,7 +291,9 @@
       <section id="widgets" class="page" hidden>
         <div class="section-head"><h3>Widget library</h3><button class="pill" id="arrange-link">Arrange <span data-icon="arrow"></span></button></div>
         <button class="action grid-start">Edit widget positions</button>
+        <input type="search" id="widget-filter" placeholder="Find a widget" aria-label="Find a widget">
         <div id="catalog"></div>
+<div class="group"><h3>Widget stacks</h3><p class="muted">Group widgets in the same column. Swipe or use the arrows to flip through a stack.</p><div id="stacks"></div></div>
         <div class="group"><h3>Weather &amp; calendar</h3>
           <label>Temperature<select id="units"><option value="celsius">Celsius</option><option value="fahrenheit">Fahrenheit</option></select></label>
           <div class="setting-line"><span id="forecast-place">Location</span><button class="pill" data-open="weather-settings">Choose city</button></div>
@@ -282,7 +314,14 @@
         <div class="section-head"><h3>App library</h3><span class="muted" id="library-hint">Select an app to pin it</span></div>
         <div id="app-library"></div>
       </section>
-      <section id="general" class="page" hidden>
+      <section id="desktop" class="page" hidden>
+  <div class="group"><h3>Desktops</h3><div id="desk-list" class="os-row"></div><p class="muted">Switch layouts, pinned sites, stacks and appearance together. Notes, calendars and tasks stay shared.</p>
+  <div class="os-row"><button id="minimal-btn" class="pill">Minimal mode</button><button class="pill" id="export">Export setup</button><button class="pill" id="import">Import setup</button><input type="file" id="setup-file" accept=".json" hidden></div>
+  <p class="muted">Setup files contain preferences, desktops, shortcuts, presets, tasks, notes and location. Keep them private. Device media and permissions stay on this device.</p></div>
+  <div class="group" id="os-access"><h3>Activity &amp; universal search</h3><p class="muted">Open commands with Alt + K, or Ctrl + K when the browser allows it.</p><button id="command-launch" class="pill">Open commands</button></div>
+  <div class="group" id="os-looks"><h3>Glass &amp; motion</h3></div>
+</section>
+<section id="general" class="page" hidden>
         <div class="group" id="music-options" hidden><h3>Now playing</h3>
           <label class="settings-toggle">Show browser player<input type="checkbox" id="music-enabled" role="switch"></label>
           <p class="muted">Connect to control audio and video across websites. Impulse checks audible tabs and the last player while this page is visible.</p>
@@ -338,10 +377,10 @@
 </div></dialog>
 <dialog id="help"><form method="dialog">
   <header class="section-head"><h2>Keyboard shortcuts</h2><button class="pill" aria-label="Close">✕</button></header>
-  <dl><div><dt>Focus search</dt><dd><kbd>/</kbd></dd></div><div><dt>Open a pinned site</dt><dd><kbd>1</kbd>–<kbd>9</kbd></dd></div><div><dt>Filter shortcuts</dt><dd><kbd>.</kbd></dd></div><div><dt>Customize</dt><dd><kbd>,</kbd></dd></div><div><dt>Open keyboard help</dt><dd><kbd>?</kbd></dd></div><div><dt>Close a dialog</dt><dd><kbd>Esc</kbd></dd></div></dl>
+  <dl><div><dt>Commands</dt><dd>Alt + K</dd></div><div><dt>Focus search</dt><dd><kbd>/</kbd></dd></div><div><dt>Open a pinned site</dt><dd><kbd>1</kbd>–<kbd>9</kbd></dd></div><div><dt>Filter shortcuts</dt><dd><kbd>.</kbd></dd></div><div><dt>Customize</dt><dd><kbd>,</kbd></dd></div><div><dt>Open keyboard help</dt><dd><kbd>?</kbd></dd></div><div><dt>Close a dialog</dt><dd><kbd>Esc</kbd></dd></div></dl>
   <p class="muted">When a new tab opens, Brave focuses the address bar. Press Tab to move focus into the dashboard, or click the page first.</p>
 </form></dialog>
-<div id="file-drop" hidden><span data-icon="wallpaper"></span>Drop to set wallpaper</div>
+<div id="file-drop" hidden><span data-icon="wallpaper"></span>Drop image or video to set wallpaper</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="grid-tools" hidden><button class="pill" id="grid-reset">Reset grid</button><button class="pill" id="grid-cancel">Cancel</button><button class="action" id="grid-done">Done</button></div>
 </body>

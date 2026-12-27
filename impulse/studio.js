@@ -222,6 +222,7 @@ function renderLayoutControls() {
     toggle.className='widget-option';
     toggle.setAttribute('aria-pressed',String(on));
     toggle.setAttribute('aria-label',(on?'Remove ':'Add ')+name);
+    toggle.hidden=!name.toLowerCase().includes($('widget-filter').value.trim().toLowerCase());
     toggle.title=on?'Remove '+name:'Add '+name;
     toggle.disabled=state.locked || (on && ids.length===1);
     toggle.append(icon(glyph),element('span','',name),icon(state.locked?'lock':on?'remove':'plus'));
@@ -292,7 +293,7 @@ function renderPresets() {
   for (const item of state.presets) {
     const row=element('div','saved-row');
     const restore=button(item.name,()=>askPreset('Apply preset?', 'Replace your current widgets and pinned sites with “'+item.name+'” and lock the layout. Tasks and events stay unchanged.', 'Apply & lock',()=>{
-      save('positions',item.positions || null);
+      save('positions',item.positions || null);save('stacks',item.stacks || {});
       for (const key of [...layoutFields,'layout','links']) save(key,structuredClone(item[key]));
       save('locked',true);
       $('filter').value='';
@@ -310,6 +311,7 @@ function renderPresets() {
 }
 
 function initStudio() {
+  $('widget-filter').oninput=renderLayoutControls;
   lanes.forEach((lane,col)=>dropTarget($(lane),'panel',id=>placeWidget(id,col)));
   for (const [id,[name,,selector]] of Object.entries(widgetDefs)) {
     const panel=document.querySelector(selector);
@@ -331,7 +333,7 @@ function initStudio() {
   $('snapshot').onclick=()=>askPreset('Save layout','Save the widget arrangement, spacing, icon sizes and pinned sites. Applying this preset later will lock the layout.','Save preset',name=>{
     const item={name};
     for (const key of [...layoutFields,'layout','links']) item[key]=structuredClone(state[key]);
-    item.positions=structuredClone(state.positions);
+    item.positions=structuredClone(state.positions);item.stacks=structuredClone(state.stacks);
     save('presets',[...state.presets,item]);
   },true);
   $('lock-layout').onclick=()=>{
@@ -530,9 +532,10 @@ function watchSavedChanges() {
   function receive(key,value) {
     if (!Object.hasOwn(defaults,key) || value===undefined || JSON.stringify(state[key])===JSON.stringify(value)) return;
     state[key]=value;
+    if (key==='sunMode') applyAppearance();
     if (key==='finish') setFinish(value,false);
     if (key==='deviceRevision') loadDevice().then(applyTheme);
-    if (['positions','locked','layout','links','presets',...layoutFields].includes(key)) {
+    if (['stacks','positions','locked','layout','links','presets',...layoutFields].includes(key)) {
       if (state.locked) {
         $('editor').close();
         $('preset-dialog').close();

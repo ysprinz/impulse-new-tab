@@ -13,6 +13,7 @@ for name in ['impulse-new-tab', 'impulse-firefox', 'impulse-webkit', 'impulse-sa
                 archive.write(file, prefix + file.relative_to(source).as_posix())
         config = manifest.copy()
         if name == 'impulse-firefox':
+            config['background'] = {'scripts': ['worker.js']}
             config['browser_specific_settings'] = {'gecko': {
                 'id': 'impulse-new-tab@ysprinz.github.io', 'strict_min_version': '128.0'
             }}
