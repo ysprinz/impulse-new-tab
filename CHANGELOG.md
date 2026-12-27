@@ -1,5 +1,10 @@
 # Release notes
 
+## 3.7.2
+
+- Added inline Wikipedia answers with related topics and a rounded focus indicator.
+- Blended cover colors into the glass player in light and dark mode.
+
 ## 3.7.0
 
 - Added the optional Now playing widget with cover art, Spotify web controls, standard media controls and a tab fallback.

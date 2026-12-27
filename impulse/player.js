@@ -111,8 +111,23 @@ dashboardReady.then(async () => {
   }
   const clock = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
   const art = $('cover').querySelector('img');
-  art.onerror = () => art.hidden=true;
-  art.onload = () => art.hidden=false;
+  const wash = $('art-wash');
+  const paint = wash.getContext('2d');
+  function clearCover() {
+    art.hidden=true;
+    panel.classList.remove('with-art');
+  }
+  art.onerror = clearCover;
+  art.onload = () => {
+    if (!art.naturalWidth || !art.dataset.url) return;
+    art.hidden=false;
+    // Downsample directly for display. No pixel readback or extra artwork request.
+    if (!paint) return;
+    paint.clearRect(0,0,wash.width,wash.height);
+    paint.imageSmoothingQuality='high';
+    paint.drawImage(art,0,0,wash.width,wash.height);
+    panel.classList.add('with-art');
+  };
   function render(track) {
     current = track;
     panel.hidden = !track;
@@ -124,11 +139,11 @@ dashboardReady.then(async () => {
     $('transport').hidden = false;
     panel.classList.toggle('paused',track.paused);
     $('music-status').textContent = track.basic ? (track.muted ? 'Tab muted' : 'Browser audio') : track.paused ? 'Paused' : 'Now playing';
-    $('track-name').textContent = track.title;
-    $('artist').textContent = track.artist;
+    $('track-name').title = $('track-name').textContent = track.title;
+    $('artist').title = $('artist').textContent = track.artist;
     const src = /^https:\/\//i.test(track.art) ? track.art : '';
     if (src !== art.dataset.url) {
-      art.hidden=true;
+      clearCover();
       art.dataset.url=src;
       if (src) art.src=src;
       else art.removeAttribute('src');

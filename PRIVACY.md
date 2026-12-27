@@ -11,3 +11,5 @@ The dashboard caches the last background color, wallpaper palette and forecast (
 ### Optional browser player
 
 Before connecting, Impulse checks whether any tab is audible to show basic mute and open-tab controls and the connection button. Connecting grants optional HTTP and HTTPS site access. While a new tab is visible, the player uses the scripting permission to inspect audio and video elements in audible tabs and the most recent player, including embedded frames. It reads track metadata, page title, playback state and timing, and controls playback on request. Track information stays in memory. Loading artwork can contact the HTTPS image host supplied by the media site. Disconnect in Customize → Preferences to revoke optional access.
+
+Submitting Ask Wikipedia sends the search terms to English Wikipedia. Results appear on the dashboard. The widget does not store a search history.

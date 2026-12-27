@@ -1,0 +1,24 @@
+#wiki {padding:12px 17px;border-radius:23px}
+#wiki-search {display:flex;align-items:center;gap:13px}
+.wiki-logo {display:grid;place-items:center;flex:none;width:34px;height:34px;background:linear-gradient(150deg,#fff,#ddd);border-radius:11px;color:#161719;font:26px Georgia,serif}
+#wiki-query {flex:1;min-width:0;background:none;color:inherit;padding:0;border:0;font:inherit}
+#wiki-query::placeholder {color:var(--muted)}
+#wiki-search .action {min-height:36px;width:36px;padding:0}
+#wiki-output {margin:12px 2px 2px;border-top:1px solid var(--line);padding-top:10px;animation:arrive .22s var(--ease);overflow-wrap:anywhere}
+#wiki-title {margin:0;font-size:18px}
+#wiki-answer {font-size:14px;line-height:1.55;white-space:pre-line;user-select:text;cursor:text;max-height:35vh;overflow:auto}
+#wiki-related {display:flex;flex-wrap:wrap;gap:6px}
+#wiki-related:not(:empty),#wiki-more,#wiki-credit {margin-top:10px}
+#wiki-related button {white-space:normal;text-align:left;padding-block:6px;max-width:100%}
+#wiki-credit {display:block;color:var(--muted)}
+#wiki-credit a {color:inherit;text-decoration:underline}
+
+/* Keep keyboard focus on the rounded surface, including when results expand. */
+#wiki-query {appearance:none;outline:none;height:36px;width:0;box-shadow:none;caret-color:var(--text)}
+#wiki-query::placeholder {opacity:1}
+#wiki-search .action,#youtube-form button {width:36px;height:36px;min-height:36px;padding:0;flex:none;border-radius:50%}
+#wiki:has(#wiki-query:focus),#youtube-form:has(input:focus) {
+  outline:2px solid color-mix(in srgb,var(--text) 65%,var(--accent));
+  outline-offset:2px;
+}
+#wiki:has(input:focus) .panel-grip,#youtube-form:has(input:focus) .panel-grip {opacity:0}

@@ -43,3 +43,33 @@
 #tab-controls button {border-radius:24px;padding:10px 14px;background:var(--over);font-size:13px;font-weight:600}
 #tab-controls #tab-open {background:var(--accent);color:var(--ink)}
 @container (max-width:520px) {#tab-controls {grid-column:1/-1;justify-content:center}}
+
+/* Diffuse the cover behind the glass, keeping the center quiet for the title. */
+#art-wash {
+  position:absolute;pointer-events:none;z-index:-1;
+  width:116%;height:160%;left:-8%;top:-30%;
+  filter:blur(19px) saturate(245%);
+  mask-image:linear-gradient(110deg,#000 5%,#0007 38%,#0009 63%,#000 96%);
+  opacity:0;transition:opacity .45s ease;
+}
+:root:not(.no-gradients) #music.with-art #art-wash {opacity:.94}
+:root:not(.no-gradients) #music.with-art {
+  background:linear-gradient(118deg,#ffffff15,transparent 55%,#ffffff0d),var(--glass);
+}
+#music.with-art #transport {
+  background:linear-gradient(110deg,#0a0b141f,#080b14ad 31%,#080b1478 72%,#080b144d);
+  color:#fff;--muted:#ffffffde;--tint:white;--over:#ffffff24;
+}
+.light-mode #music.with-art #transport {
+  background:linear-gradient(110deg,#ffffff17,#ffffffae 31%,#ffffff67 72%,#ffffff30);
+  color:#14141c;--muted:#22232f;--tint:#191928;--over:#16152218;
+}
+#music.with-art #play-toggle,#music.with-art #tab-open {background:#fffffff0;color:#181821}
+.light-mode #music.with-art :is(#play-toggle,#tab-open) {background:#171722eb;color:white}
+#music.with-art #seek {accent-color:currentColor}
+#music #cover {box-shadow:0 3px 10px #0002,inset 0 1px #fff4}
+#music .track {grid-template-columns:minmax(0,1fr)}
+#music .track small {letter-spacing:.025em}
+#music #cover img {position:absolute;inset:0}
+#music .playback button:focus-visible {outline-offset:1px}
+@media(prefers-reduced-motion:reduce){#art-wash {transition:none}}

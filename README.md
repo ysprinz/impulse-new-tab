@@ -123,7 +123,9 @@ Free placement works in windows at least 810 pixels wide. Narrower windows use c
 
 ### Personalize the new tab
 
-- **Now playing** — In the Chromium extension, play audio or video in a website, then open a new tab and select **Connect browser player**. Allow site access once. Click the cover to return to the source. Spotify controls include previous, play/pause and next when the web player exposes them. Other media supports seeking and ten-second skips when available. Cover art depends on the site. Disconnect under **Customize → Preferences**. When the site does not expose a controllable player, use **Mute tab** or **Open tab**. These controls also work before you connect.
+- **Ask Wikipedia** — Type a topic or “What is gravity?” and press Enter. Read the introduction, expand it or switch to a related article without leaving the dashboard.
+
+- **Now playing** — In the Chromium extension, play audio or video in a website, then open a new tab and select **Connect browser player**. Allow site access once. The glass background picks up the cover colors when gradients are enabled. Click the cover to return to the source. Spotify controls include previous, play/pause and next when the web player exposes them. Other media supports seeking and ten-second skips when available. Cover art depends on the site. Disconnect under **Customize → Preferences**. When the site does not expose a controllable player, use **Mute tab** or **Open tab**. These controls also work before you connect.
 
 - **Glass surfaces** — Open **Customize → Appearance**. Choose Liquid to show more wallpaper, Frosted to soften busy images, Hybrid for pointer highlights, or Classic for the original look. Each works in light and dark mode.
 - **Wallpapers** — Choose from 21 backgrounds or drop a JPG, PNG, WebP or AVIF file up to 40 MB onto the dashboard. Adjust blur, dimming and panel transparency independently.

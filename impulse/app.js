@@ -98,7 +98,7 @@ const defaults = {
   name: '', engine: 'Brave Search', format: '24', motion: true, wall: true,
   finish:'hybrid', deviceRevision: 0, palette: 'Tide', links: null, launcherVersion: 0, autoPalette: true, wallpaper: 'original',
   weatherLocation: null, calendarEvents: {}, colorMode: 'system', backgroundBlur: 0, transparency: 8,
-  positions:null, playerLayout:false, layout: [['hero','music','apps'],['weather','youtube','calendar']], locked: false, presets: [],
+  positions:null, playerLayout:false, wikiLayout:false, layout: [['hero','music','apps'],['weather','youtube','wiki','calendar']], locked: false, presets: [],
   width: '1140', spacing: '14', scale:'56', columns:'5', gradients:true, dim:8,
   showFilter:true, labels:true, showAdd:true, numbers:true, newTab:false, searchTab:false,
   digital:true, analog:true, secondsHand:true, units:'celsius', firstDay:'0', agenda:true,
@@ -603,6 +603,14 @@ async function init() {
       })
     );
     state = {...defaults, ...saved};
+    if (!state.wikiLayout) {
+      if (!state.locked && !state.layout.flat().includes('wiki')) {
+        const lane = state.layout.find(col=>col.includes('youtube')) || state.layout[1];
+        lane.splice(lane.indexOf('youtube')+1,0,'wiki');
+        await save('layout',state.layout);
+      }
+      await save('wikiLayout',true);
+    }
     if (!state.playerLayout) {
       if (!state.layout.flat().includes('music') && localRead('music-enabled') !== false) {
         const lane = state.layout.find(col=>col.includes('hero')) || state.layout.find(col=>col.length);

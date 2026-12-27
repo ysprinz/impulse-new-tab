@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Impulse New Tab",
-  "version": "3.7.0",
+  "version": "3.7.2",
   "description": "A wallpaper-themed dashboard with custom layouts, shortcuts, weather, calendar and tasks.",
   "chrome_url_overrides": {
     "newtab": "index.html"

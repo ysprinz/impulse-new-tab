@@ -6,6 +6,7 @@ const widgetDefs = {
   apps:['Shortcuts','apps','#shortcuts',0],
   weather:['Weather','cloud','.weather-widget',1],
   youtube:['YouTube search','search','#youtube-form',1],
+  wiki:['Wikipedia','search','#wiki',1],
   calendar:['Calendar','calendar','.calendar-widget',1],
   tasks:['Tasks','task_alt','#tasks',0],
   upcoming:['Up next','upcoming','#upcoming',1],

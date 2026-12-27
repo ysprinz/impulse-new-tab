@@ -16,12 +16,15 @@
 <script defer src="player.js"></script>
 <link rel="stylesheet" href="player.css">
 <script src="grid.js" defer></script>
+<script src="wiki.js" defer></script>
+<link rel="stylesheet" href="wiki.css">
 <link rel="stylesheet" href="grid.css">
 </head>
 <body>
 <div class="wallpaper"></div>
 <button id="floating-settings" class="action" data-open="settings" hidden><span data-icon="sliders"></span>Customize</button>
 <section class="panel" id="music" aria-label="Now playing" hidden>
+  <canvas id="art-wash" width="16" height="8" aria-hidden="true"></canvas>
   <button id="music-connect" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4v12a4 4 0 1 0 2 3V9l9-2V2z"/></svg> Connect browser player</button>
   <div id="idle-player">♫ &nbsp; Now playing · Waiting for audio</div>
   <div id="transport" hidden>
@@ -109,6 +112,20 @@
     <input id="youtube-query" name="search_query" type="search" aria-label="Search YouTube" placeholder="Search YouTube" autocomplete="off" required>
     <button type="submit" aria-label="Search YouTube" title="Search YouTube"><span data-icon="arrow"></span></button>
   </form>
+  <section class="panel" id="wiki" aria-label="Wikipedia">
+    <form id="wiki-search" role="search" aria-label="Wikipedia">
+      <span class="wiki-logo" aria-hidden="true">W</span>
+      <input id="wiki-query" type="search" placeholder="Ask Wikipedia" aria-label="Ask Wikipedia" maxlength="240" autocomplete="off" required>
+      <button class="action" aria-label="Look up on Wikipedia" type="submit"><span data-icon="arrow"></span></button>
+    </form>
+    <div id="wiki-output" hidden>
+      <header class="section-head"><h3 id="wiki-title"></h3><button id="wiki-close" class="tool" aria-label="Dismiss answer">✕</button></header>
+      <div id="wiki-answer" role="status" aria-live="polite"></div>
+      <button id="wiki-more" class="pill" hidden>Show more</button>
+      <div id="wiki-related" aria-label="Other results"></div>
+      <small id="wiki-credit" hidden>By <a id="wiki-source" target="_blank" rel="noopener noreferrer">Wikipedia contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small>
+    </div>
+  </section>
   <section class="calendar-widget panel" aria-label="Calendar">
     <header class="section-head calendar-nav">
       <h2 id="calendar-month" aria-live="polite"></h2>
