@@ -1,0 +1,29 @@
+# Release notes
+
+## 3.4.0
+
+- Added Liquid, Frosted and Hybrid surfaces and retained Classic.
+- Integrated locally bundled Liquid Glass UI buttons, tabs, sliders and switches with reduced-motion alternatives.
+
+## 3.3.1
+
+- Show all files in the wallpaper picker and validate images after selection.
+
+## 3.3.0
+
+- Drag widgets directly on the dashboard. Select text only in editable fields.
+
+## 3.2.0
+
+- Drop an image on the dashboard or wallpaper panel to set the background.
+- Reorder shortcuts directly on the dashboard. The layout lock protects their order.
+- ChatGPT joins the default shortcuts. Existing locked layouts are preserved.
+- The Add shortcut button moves into the header. Settings include a dedicated wallpaper drop area.
+
+## 3.1.0
+
+- Added locally stored device wallpapers.
+
+## 3.0.0
+
+- Added custom layouts, presets, a layout lock and an expanded widget and shortcut library.

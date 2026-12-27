@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Impulse New Tab",
+  "version": "3.4.0",
+  "description": "A wallpaper-themed dashboard with custom layouts, shortcuts, weather, calendar and tasks.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ],
+  "icons": {
+    "16": "assets/extension/16.png",
+    "32": "assets/extension/32.png",
+    "48": "assets/extension/48.png",
+    "128": "assets/extension/128.png"
+  }
+}

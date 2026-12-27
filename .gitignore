@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.zip
+*.pem
+*.crx
+.env*
+node_modules/
+work/
+
+glass-source/dist/
+glass-source/inputs.json

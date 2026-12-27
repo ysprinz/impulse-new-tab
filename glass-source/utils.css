@@ -1,0 +1,10 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./src/components/liquid-glass/glass-tabs.tsx";
+@source "./src/components/liquid-glass/glass-button.tsx";
+@source "./src/components/liquid-glass/glass-lens.tsx";
+@source "./src/components/liquid-glass/glass-layer.tsx";
+@custom-variant dark (&:where(html:not(.light-mode) *));
+@source "./src/components/liquid-glass/controls/RangeSlider.tsx";
+@source "./src/components/liquid-glass/controls/Switch.tsx";
+@source "./src/components/liquid-glass/glass-counter.tsx";

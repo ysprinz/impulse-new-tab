@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulse · New tab</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="widgets.js" defer></script>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+<link rel="stylesheet" href="glass/utils.css">
+<link rel="stylesheet" href="glass/theme.css">
+<script defer src="glass/ui.js"></script>
+</head>
+<body>
+<div class="wallpaper"></div>
+<button id="floating-settings" class="action" data-open="settings" hidden><span data-icon="sliders"></span>Customize</button>
+<main class="shell">
+  <div class="lane" id="main-lane">
+  <section class="hero panel">
+    <div class="welcome">
+      <div class="date"><span data-icon="calendar"></span><span id="date"></span><time id="clock"></time></div>
+      <h1 id="greeting">Hello.</h1>
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200">
+          <path id="face"></path>
+          <g id="marks"></g>
+          <path id="hours" d="M0 0V-34"/>
+          <path id="minutes" d="M0 0V-57"/>
+          <path id="seconds" d="M0 12V-60"/>
+          <circle r="5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="search-row">
+      <form id="search" class="search">
+        <span data-icon="search"></span>
+        <input id="query" type="search" aria-label="Search or enter an address" placeholder="Search or enter an address" autocomplete="off" required>
+        <kbd>/</kbd>
+        <button type="submit" aria-label="Search the web" title="Search the web"><span data-icon="arrow"></span></button>
+      </form>
+      <div id="glass-tools" hidden></div>
+      <button class="tool" data-open="help" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><span data-icon="keyboard"></span></button>
+      <button class="tool" data-open="settings" title="Customize" aria-label="Customize"><span data-icon="sliders"></span></button>
+    </div>
+  </section>
+  <section class="shortcuts panel" id="shortcuts">
+    <header class="section-head launcher-head">
+      <h2><span data-icon="grid"></span>Shortcuts</h2>
+      <div class="launcher-tools">
+        <label class="filter"><span data-icon="search"></span><input type="search" id="filter" aria-label="Filter shortcuts" placeholder="Filter shortcuts"></label>
+        <button id="add-site" class="tool" title="Add shortcut" aria-label="Add shortcut" data-open="editor"><span data-icon="plus"></span></button>
+        <button id="edit-links" class="pill"><span data-icon="edit"></span>Edit</button>
+      </div>
+    </header>
+    <div id="links" class="tiles"></div>
+    <p id="empty-links" class="muted" hidden>No matching shortcuts.</p>
+  </section>
+  </div>
+  <div class="lane" id="side-lane">
+  <section class="weather-widget panel" aria-label="Weather">
+    <header class="section-head">
+      <h2 id="weather-place">Weather</h2>
+      <button class="pill" data-open="weather-settings" title="Choose weather location"><span data-icon="location_on"></span>Location</button>
+    </header>
+    <div class="weather-reading">
+      <div id="weather-current" hidden></div>
+      <p id="weather-status" role="status">Get your local forecast</p>
+    </div>
+    <svg class="hills" aria-hidden="true" viewBox="0 0 420 120" preserveAspectRatio="none">
+      <path opacity=".24" d="M0 88 Q60 49 116 64 T235 42 Q303 0 354 28 T420 37V120H0Z"/>
+      <path opacity=".36" d="M0 69 Q52 53 116 86 T275 69 Q352 32 420 53V120H0Z"/>
+      <path opacity=".5" d="M0 95 Q57 74 130 99 T297 93 Q359 71 420 78V120H0Z"/>
+    </svg>
+    <div class="sky" id="weather-glyph" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud"></div>
+      <div class="precipitation"></div>
+    </div>
+    <div id="forecast" class="forecast"></div>
+    <a class="weather-credit" href="https://open-meteo.com/">Open-Meteo</a>
+  </section>
+  <form id="youtube-form" action="https://www.youtube.com/results" method="get" class="youtube-form panel" role="search" aria-label="YouTube">
+    <img src="assets/app-store/youtube.webp" alt="" width="34" height="34">
+    <input id="youtube-query" name="search_query" type="search" aria-label="Search YouTube" placeholder="Search YouTube" autocomplete="off" required>
+    <button type="submit" aria-label="Search YouTube" title="Search YouTube"><span data-icon="arrow"></span></button>
+  </form>
+  <section class="calendar-widget panel" aria-label="Calendar">
+    <header class="section-head calendar-nav">
+      <h2 id="calendar-month" aria-live="polite"></h2>
+      <div class="month-buttons">
+        <button class="pill" id="calendar-today">Today</button>
+        <button class="tool" id="calendar-prev" aria-label="Previous month"><span data-icon="arrow"></span></button>
+        <button class="tool" id="calendar-next" aria-label="Next month"><span data-icon="arrow"></span></button>
+      </div>
+    </header>
+    <div class="calendar-grid" id="calendar-grid"></div>
+    <div class="calendar-agenda">
+      <div class="agenda-head">
+        <h3 id="agenda-date"></h3>
+        <button class="pill" id="calendar-event"><span data-icon="plus"></span>Add event</button>
+      </div>
+      <ul id="agenda-events" aria-label="Selected day’s events"></ul>
+      <p id="agenda-empty" class="muted">No events scheduled</p>
+    </div>
+  </section>
+  </div>
+</main>
+<div id="shelf" hidden>
+  <section class="extra panel" id="tasks">
+    <header class="section-head"><h2><span data-icon="task_alt"></span>Tasks</h2><span id="task-count"></span></header>
+    <progress id="task-progress" max="1" value="0"></progress>
+    <ul id="task-list"></ul>
+    <form id="task-form" class="inline-form"><input id="task-title" required maxlength="100" placeholder="New task" aria-label="New task"><button class="tool" aria-label="Add task"><span data-icon="plus"></span></button></form>
+  </section>
+  <section class="extra panel" id="zones">
+    <header class="section-head"><h2><span data-icon="public"></span>World clock</h2><button class="pill" data-open="cities">Cities</button></header>
+    <div id="times"></div>
+  </section>
+  <section class="extra panel" id="countdown">
+    <header class="section-head"><h2><span data-icon="hourglass_empty"></span>Countdown</h2><button class="pill" data-open="target">Set date</button></header>
+    <strong id="days-left"></strong><p id="occasion"></p>
+  </section>
+  <section class="extra panel" id="upcoming">
+    <header class="section-head"><h2><span data-icon="upcoming"></span>Up next</h2><button class="pill" id="add-today">Add today</button></header>
+    <ul id="upcoming-list"></ul>
+  </section>
+  <section class="extra panel" id="calculator">
+    <header class="section-head"><h2><span data-icon="calculate"></span>Calculator</h2><output id="calc-answer" aria-live="polite">0</output></header>
+    <div id="calc-keys"></div>
+  </section>
+</div>
+<dialog id="target"><div>
+  <header class="section-head"><h2>Countdown</h2><button class="pill" data-close="target" aria-label="Close">✕</button></header>
+  <form id="target-form"><label>Occasion<input required maxlength="64" id="target-name" placeholder="Vacation"></label><label>Date<input type="date" required id="target-date"></label><button class="action">Set countdown</button></form>
+</div></dialog>
+<dialog id="cities"><div>
+  <header class="section-head"><h2>World clock</h2><button class="pill" data-close="cities" aria-label="Close">✕</button></header>
+  <form id="city-form"><label>Time zone<select id="city-zone"></select></label><button class="action">Add city</button></form>
+  <div id="city-list"></div>
+</div></dialog>
+
+<dialog id="settings" aria-labelledby="studio-title">
+  <aside>
+    <header><span class="settings-mark" data-icon="sliders"></span><h2 id="studio-title">Customize</h2></header>
+    <nav aria-label="Customization">
+      <span>Look &amp; feel</span>
+      <button data-page="appearance"><i data-icon="palette"></i>Appearance</button>
+      <button data-page="background"><i data-icon="wallpaper"></i>Wallpaper</button>
+      <span>Dashboard</span>
+      <button data-page="layout"><i data-icon="view_quilt"></i>Layout</button>
+      <button data-page="widgets"><i data-icon="widgets"></i>Widgets</button>
+      <button data-page="launcher"><i data-icon="apps"></i>Shortcuts</button>
+      <button data-page="general"><i data-icon="settings"></i>Preferences</button>
+    </nav>
+    <button class="pill" data-open="help"><span data-icon="keyboard"></span>Keyboard shortcuts</button>
+  </aside>
+  <div class="workspace">
+    <header class="section-head"><h2 id="page-title">Appearance</h2><button class="tool" data-close="settings" aria-label="Close settings"><span data-icon="close"></span></button></header>
+    <div class="scroll-area">
+      <section id="appearance" class="page">
+        <div class="settings-preview">
+          <div class="wall-preview"></div>
+          <b id="wall-name"></b>
+          <button class="pill" id="open-wallpapers"><span data-icon="photo_library"></span>Change wallpaper</button>
+        </div>
+        <div class="mode-row finish-row"><h3>Surface</h3><div id="glass-tabs"></div>
+          <select aria-label="Surface" id="finish"><option value="liquid">Liquid</option><option value="frosted">Frosted</option><option value="hybrid">Hybrid</option><option value="classic">Classic</option></select></div>
+        <div class="mode-row"><h3>Color mode</h3>
+          <div class="segments" id="modes">
+            <button data-mode="system"><span data-icon="brightness_auto"></span>System</button>
+            <button data-mode="light"><span data-icon="light_mode"></span>Light</button>
+            <button data-mode="dark"><span data-icon="dark_mode"></span>Dark</button>
+          </div>
+          <select id="colorMode" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+        <div class="group tones">
+          <div class="section-head"><h3>Color palette</h3><fieldset class="theme-mode"><legend hidden>Color source</legend>
+            <label><input type="radio" name="theme-mode" id="autoPalette" value="wallpaper">Wallpaper</label>
+            <label><input type="radio" name="theme-mode" id="manualPalette" value="preset">Preset</label>
+          </fieldset></div>
+          <div id="palettes"></div>
+        </div>
+        <div class="group"><div class="effect-sliders">
+      <label for="backgroundBlur">Background blur <output id="backgroundBlur-value" for="backgroundBlur"></output></label>
+      <input id="backgroundBlur" type="range" min="0" max="32" step="1">
+      <label for="transparency">Panel transparency <output id="transparency-value" for="transparency"></output></label>
+      <input id="transparency" type="range" min="0" max="60" step="1">
+    </div>
+    
+          <label class="settings-toggle">Soft gradients<input id="gradients" type="checkbox" role="switch"></label>
+          <label class="settings-toggle">Enable animations<input id="motion" type="checkbox" role="switch"></label>
+        </div>
+      </section>
+      <section id="background" class="page" hidden>
+        <div class="group"><label class="settings-toggle">Show wallpaper<input id="wall" type="checkbox" role="switch"></label>
+        <label>Wallpaper dimming<output id="dim-value"></output></label><input type="range" min="0" max="75" id="dim" aria-label="Wallpaper dimming"></div>
+        <div class="group device-box"><span data-icon="upload"></span>
+          <div class="section-head"><h3>Device wallpaper</h3><button class="action" id="device-pick">Choose image</button></div>
+          <input hidden type="file" id="device-file">
+          <p class="muted">Drag an image here or onto the dashboard. JPG, PNG, WebP or AVIF up to 40 MB.</p>
+          <div id="device-saved" hidden><button id="device-use"><img id="device-preview" alt="">My wallpaper</button>
+          <button class="pill" id="device-remove" title="Remove the saved copy">Remove</button></div>
+          <p class="muted" role="status" id="device-status"></p>
+        </div>
+        <h3>Wallpaper collection</h3><div id="wallpaper-grid"></div>
+      </section>
+      <section id="layout" class="page" hidden>
+        <div class="section-head"><h3>Layout presets</h3><button class="pill" id="snapshot"><span data-icon="save"></span>Save as preset</button></div>
+        <div id="builtins"></div>
+        <div id="saved-layouts"></div>
+        <div class="section-head"><h3>Arrange widgets</h3><button class="pill" id="more-widgets"><span data-icon="plus"></span>Widgets</button></div>
+        <p class="muted" id="move-help">Drag rows between columns or use the arrows. On small screens, Main appears first.</p>
+        <div id="arrange"></div>
+        <div class="group">
+          <label>Dashboard width<select id="width"><option value="1000">Narrow</option><option value="1140">Standard</option><option value="1360">Wide</option></select></label>
+          <label>Widget spacing<select id="spacing"><option value="8">Compact</option><option value="14">Standard</option><option value="22">Roomy</option></select></label>
+        </div>
+      </section>
+      <section id="widgets" class="page" hidden>
+        <div class="section-head"><h3>Widget library</h3><button class="pill" id="arrange-link">Arrange <span data-icon="arrow"></span></button></div>
+        <div id="catalog"></div>
+        <div class="group"><h3>Weather &amp; calendar</h3>
+          <label>Temperature<select id="units"><option value="celsius">Celsius</option><option value="fahrenheit">Fahrenheit</option></select></label>
+          <div class="setting-line"><span id="forecast-place">Location</span><button class="pill" data-open="weather-settings">Choose city</button></div>
+          <label>Start week on<select id="firstDay"><option value="0">Sunday</option><option value="1">Monday</option><option value="6">Saturday</option></select></label>
+          <label class="settings-toggle">Show daily agenda<input id="agenda" type="checkbox" role="switch"></label>
+        </div>
+      </section>
+      <section id="launcher" class="page" hidden>
+        <div class="section-head"><h3 id="pinned-count"></h3><button class="action" data-open="editor" id="manage">Manage shortcuts</button></div>
+        <div class="group">
+          <label>Icon size<select id="scale"><option value="44">Small</option><option value="56">Medium</option><option value="68">Large</option></select></label>
+          <label>Columns<select id="columns"><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+          <label class="settings-toggle">Show site names<input type="checkbox" role="switch" id="labels"></label>
+          <label class="settings-toggle">Show shortcut filter<input type="checkbox" role="switch" id="showFilter"></label>
+          <label class="settings-toggle">Show add button<input type="checkbox" role="switch" id="showAdd"></label>
+          <label class="settings-toggle">Open shortcuts in a new tab<input type="checkbox" role="switch" id="newTab"></label>
+        </div>
+        <div class="section-head"><h3>App library</h3><span class="muted" id="library-hint">Select an app to pin it</span></div>
+        <div id="app-library"></div>
+      </section>
+      <section id="general" class="page" hidden>
+        <div class="group"><h3>Greeting &amp; clock</h3>
+          <label>Greeting name <input id="name" maxlength="32" placeholder="Your name"></label>
+          <label>Time format<select id="format"><option value="24">24-hour</option><option value="12">12-hour</option></select></label>
+          <label class="settings-toggle">Show analog clock<input id="analog" type="checkbox" role="switch"></label>
+          <label class="settings-toggle">Show seconds hand<input id="secondsHand" type="checkbox" role="switch"></label>
+          <label class="settings-toggle">Show digital time<input id="digital" type="checkbox" role="switch"></label>
+        </div>
+        <div class="group"><h3>Browsing</h3>
+          <label>Search engine<select id="engine"><option>Brave Search</option><option>DuckDuckGo</option><option>Google</option><option>Bing</option><option>Ecosia</option><option>Startpage</option></select></label>
+          <label class="settings-toggle">Open searches in a new tab<input id="searchTab" type="checkbox" role="switch"></label>
+          <label class="settings-toggle">Number keys open pinned sites<input id="numbers" type="checkbox" role="switch"></label>
+        </div>
+        <p class="muted">Preferences, presets, tasks and events stay in this browser profile. Weather uses Open-Meteo when you choose a city.</p>
+      </section>
+    </div>
+    <footer><button class="pill" id="lock-layout"></button><span class="muted" id="sync" role="status">Saved on this device</span><button class="action" data-close="settings">Done</button></footer>
+  </div>
+</dialog>
+<dialog id="preset-dialog"><form id="preset-form">
+  <header class="section-head"><h2 id="preset-title"></h2><button class="pill" type="button" data-close="preset-dialog" aria-label="Close">✕</button></header>
+  <p class="muted" id="preset-detail"></p><label id="preset-label">Preset name<input id="preset-name" maxlength="36" required></label>
+  <div class="edit-actions"><button class="action" id="confirm-preset"></button><button class="pill" type="button" data-close="preset-dialog">Cancel</button></div>
+</form></dialog>
+<dialog id="weather-settings"><div>
+  <header class="section-head"><h2>Weather location</h2><button class="pill" data-close="weather-settings" aria-label="Close">✕</button></header>
+  <form id="weather-form">
+    <label>City or postal code <input id="weather-query" required minlength="2" maxlength="100" placeholder="Paris, France"></label>
+    <button class="action" type="submit">Find location</button>
+  </form>
+  <div id="weather-results" aria-live="polite"></div>
+</div></dialog>
+<dialog id="event-settings"><div>
+  <header class="section-head"><h2 id="event-heading">Calendar events</h2><button class="pill" data-close="event-settings" aria-label="Close">✕</button></header>
+  <ul id="event-list"></ul>
+  <form id="event-form">
+    <label>Event <input id="event-name" required maxlength="80"></label>
+    <button class="action" type="submit">Add event</button>
+  </form>
+</div></dialog>
+<dialog id="editor"><div>
+  <header class="section-head"><h2>Manage shortcuts</h2><button class="pill" data-close="editor" aria-label="Close">✕</button></header>
+  <p class="muted">Drag a row to reorder, or use the arrows.</p><form id="link-form">
+    <label>Name <input id="link-name" required maxlength="32"></label>
+    <label>Address <input id="link-url" required placeholder="example.com" maxlength="2048"></label>
+    <div class="edit-actions"><button class="action" type="submit" id="save-link">Add shortcut</button><button class="pill" type="button" id="cancel-edit" hidden>Cancel edit</button></div>
+  </form>
+  <button class="pill" id="browse-apps"><span data-icon="apps"></span>Browse app library</button><div id="link-list"></div>
+</div></dialog>
+<dialog id="help"><form method="dialog">
+  <header class="section-head"><h2>Keyboard shortcuts</h2><button class="pill" aria-label="Close">✕</button></header>
+  <dl><div><dt>Focus search</dt><dd><kbd>/</kbd></dd></div><div><dt>Open a pinned site</dt><dd><kbd>1</kbd>–<kbd>9</kbd></dd></div><div><dt>Filter shortcuts</dt><dd><kbd>.</kbd></dd></div><div><dt>Customize</dt><dd><kbd>,</kbd></dd></div><div><dt>Open keyboard help</dt><dd><kbd>?</kbd></dd></div><div><dt>Close a dialog</dt><dd><kbd>Esc</kbd></dd></div></dl>
+  <p class="muted">When a new tab opens, Brave focuses the address bar. Press Tab to move focus into the dashboard, or click the page first.</p>
+</form></dialog>
+<div id="file-drop" hidden><span data-icon="wallpaper"></span>Drop to set wallpaper</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
